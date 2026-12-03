@@ -1,0 +1,77 @@
+{
+  "arm": "small_text_sorter",
+  "label_col": "type",
+  "model": "FacebookAI/xlm-roberta-base",
+  "parameters_millions": 278.0,
+  "epochs": 3,
+  "max_len": 256,
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "train_seconds": 1143.4,
+  "predict_ms_per_ticket_one_at_a_time": 16.64,
+  "test": {
+    "accuracy": 0.8523959426372858,
+    "macro_f1": 0.8610354077098706,
+    "weighted_f1": 0.8513312481815117,
+    "n": 5718,
+    "batch_seconds": 13.46,
+    "tickets_per_second": 424.9
+  },
+  "test_small": {
+    "accuracy": 0.842,
+    "macro_f1": 0.8557792458885706,
+    "weighted_f1": 0.8399742512269277,
+    "n": 1000,
+    "batch_seconds": 2.42,
+    "tickets_per_second": 413.4
+  },
+  "per_class_test": {
+    "Change": {
+      "precision": 0.988255033557047,
+      "recall": 0.9816666666666667,
+      "f1-score": 0.9849498327759197,
+      "support": 600.0
+    },
+    "Incident": {
+      "precision": 0.8180687940323249,
+      "recall": 0.8364406779661017,
+      "f1-score": 0.8271527341294783,
+      "support": 2360.0
+    },
+    "Problem": {
+      "precision": 0.6552655265526552,
+      "recall": 0.6222222222222222,
+      "f1-score": 0.6383165278386672,
+      "support": 1170.0
+    },
+    "Request": {
+      "precision": 0.990613266583229,
+      "recall": 0.9968513853904282,
+      "f1-score": 0.9937225360954175,
+      "support": 1588.0
+    },
+    "accuracy": 0.8523959426372858,
+    "macro avg": {
+      "precision": 0.8630506551813141,
+      "recall": 0.8592952380613548,
+      "f1-score": 0.8610354077098706,
+      "support": 5718.0
+    },
+    "weighted avg": {
+      "precision": 0.850533387102359,
+      "recall": 0.8523959426372858,
+      "f1-score": 0.8513312481815117,
+      "support": 5718.0
+    }
+  },
+  "by_language": {
+    "de": {
+      "accuracy": 0.8403465346534653,
+      "macro_f1": 0.850560354169671
+    },
+    "en": {
+      "accuracy": 0.8612629022465088,
+      "macro_f1": 0.8688068719979198
+    }
+  }
+}

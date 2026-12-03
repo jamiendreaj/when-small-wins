@@ -1,0 +1,296 @@
+{
+  "hours_per_month": 730,
+  "gpu_prices_usd_per_hour": {
+    "T4 (Google Cloud, on-demand)": 0.35,
+    "T4 (Google Cloud, spot)": 0.2,
+    "L4 (Google Cloud, on-demand)": 0.7,
+    "A10G (AWS g5.xlarge, on-demand)": 1.006
+  },
+  "gpu_price_source": "https://cloud.google.com/products/compute/gpus-pricing (+ AWS g5 pricing)",
+  "by_label": {
+    "queue": {
+      "rows": [
+        {
+          "method": "word counting (TF-IDF + linear)",
+          "label": "queue",
+          "accuracy": 0.572,
+          "macro_f1": 0.5439420615084364,
+          "accuracy_full_test": 0.5862189576775096,
+          "macro_f1_full_test": 0.5411737520521512,
+          "latency_ms": 1.29,
+          "train_seconds": 5.78,
+          "cost_per_1000": 0.0,
+          "cost_kind": "free (CPU you already own)"
+        },
+        {
+          "method": "claude-sonnet-5-5 (examples)",
+          "label": "queue",
+          "model": "claude-sonnet-5-5",
+          "style": "examples",
+          "accuracy": 0.304,
+          "macro_f1": 0.23528185118952494,
+          "latency_ms": 702.7,
+          "cost_per_1000": 0.8147,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.0,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-haiku-5-5 (examples)",
+          "label": "queue",
+          "model": "claude-haiku-5-5",
+          "style": "examples",
+          "accuracy": 0.286,
+          "macro_f1": 0.22289391079099885,
+          "latency_ms": 684.8,
+          "cost_per_1000": 0.0579,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.0,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-opus-5-5 (examples)",
+          "label": "queue",
+          "model": "claude-opus-5-5",
+          "style": "examples",
+          "accuracy": 0.354,
+          "macro_f1": 0.2108978747232333,
+          "latency_ms": 753.3,
+          "cost_per_1000": 1.6298,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.071,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-sonnet-5-5 (plain)",
+          "label": "queue",
+          "model": "claude-sonnet-5-5",
+          "style": "plain",
+          "accuracy": 0.291,
+          "macro_f1": 0.2077288200442015,
+          "latency_ms": 615.6,
+          "cost_per_1000": 0.6785,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.0,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-haiku-5-5 (plain)",
+          "label": "queue",
+          "model": "claude-haiku-5-5",
+          "style": "plain",
+          "accuracy": 0.263,
+          "macro_f1": 0.20669314262268984,
+          "latency_ms": 693.4,
+          "cost_per_1000": 0.0339,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.004,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-opus-5-5 (plain)",
+          "label": "queue",
+          "model": "claude-opus-5-5",
+          "style": "plain",
+          "accuracy": 0.337,
+          "macro_f1": 0.18834793078279302,
+          "latency_ms": 655.7,
+          "cost_per_1000": 1.4074,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.345,
+          "api_errors": 0
+        },
+        {
+          "method": "always guess the biggest label",
+          "label": "queue",
+          "accuracy": 0.293,
+          "macro_f1": 0.04532095901005414,
+          "latency_ms": 0.0,
+          "train_seconds": 0.0,
+          "cost_per_1000": 0.0,
+          "cost_kind": "free (the floor)"
+        }
+      ],
+      "crossovers": {
+        "claude-haiku-5-5 (examples)": {
+          "T4 (Google Cloud, on-demand)": 4412780.656303972,
+          "T4 (Google Cloud, spot)": 2521588.946459413,
+          "L4 (Google Cloud, on-demand)": 8825561.312607944,
+          "A10G (AWS g5.xlarge, on-demand)": 12683592.400690846
+        },
+        "claude-opus-5-5 (examples)": {
+          "T4 (Google Cloud, on-demand)": 156767.70155847343,
+          "T4 (Google Cloud, spot)": 89581.54374769912,
+          "L4 (Google Cloud, on-demand)": 313535.40311694687,
+          "A10G (AWS g5.xlarge, on-demand)": 450595.16505092656
+        },
+        "claude-sonnet-5-5 (examples)": {
+          "T4 (Google Cloud, on-demand)": 313612.37265251006,
+          "T4 (Google Cloud, spot)": 179207.07008714863,
+          "L4 (Google Cloud, on-demand)": 627224.7453050201,
+          "A10G (AWS g5.xlarge, on-demand)": 901411.5625383577
+        },
+        "claude-haiku-5-5 (plain)": {
+          "T4 (Google Cloud, on-demand)": 7536873.156342182,
+          "T4 (Google Cloud, spot)": 4306784.660766962,
+          "L4 (Google Cloud, on-demand)": 15073746.312684365,
+          "A10G (AWS g5.xlarge, on-demand)": 21663126.843657818
+        },
+        "claude-opus-5-5 (plain)": {
+          "T4 (Google Cloud, on-demand)": 181540.42916015344,
+          "T4 (Google Cloud, spot)": 103737.38809151627,
+          "L4 (Google Cloud, on-demand)": 363080.85832030687,
+          "A10G (AWS g5.xlarge, on-demand)": 521799.0621003268
+        },
+        "claude-sonnet-5-5 (plain)": {
+          "T4 (Google Cloud, on-demand)": 376565.9543109801,
+          "T4 (Google Cloud, spot)": 215180.54532056008,
+          "L4 (Google Cloud, on-demand)": 753131.9086219602,
+          "A10G (AWS g5.xlarge, on-demand)": 1082358.142962417
+        }
+      }
+    },
+    "type": {
+      "rows": [
+        {
+          "method": "word counting (TF-IDF + linear)",
+          "label": "type",
+          "accuracy": 0.874,
+          "macro_f1": 0.8799700045133156,
+          "accuracy_full_test": 0.8716334382651276,
+          "macro_f1_full_test": 0.8708258523629933,
+          "latency_ms": 2.42,
+          "train_seconds": 3.98,
+          "cost_per_1000": 0.0,
+          "cost_kind": "free (CPU you already own)"
+        },
+        {
+          "method": "claude-sonnet-5-5 (examples)",
+          "label": "type",
+          "model": "claude-sonnet-5-5",
+          "style": "examples",
+          "accuracy": 0.748,
+          "macro_f1": 0.7685451364054685,
+          "latency_ms": 715.0,
+          "cost_per_1000": 0.5296,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.0,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-haiku-5-5 (examples)",
+          "label": "type",
+          "model": "claude-haiku-5-5",
+          "style": "examples",
+          "accuracy": 0.724,
+          "macro_f1": 0.7292541703163194,
+          "latency_ms": 722.6,
+          "cost_per_1000": 0.0335,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.0,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-opus-5-5 (examples)",
+          "label": "type",
+          "model": "claude-opus-5-5",
+          "style": "examples",
+          "accuracy": 0.745,
+          "macro_f1": 0.7257521246704239,
+          "latency_ms": 800.1,
+          "cost_per_1000": 1.0852,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.113,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-sonnet-5-5 (plain)",
+          "label": "type",
+          "model": "claude-sonnet-5-5",
+          "style": "plain",
+          "accuracy": 0.751,
+          "macro_f1": 0.7239078031085628,
+          "latency_ms": 612.4,
+          "cost_per_1000": 0.5042,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.0,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-opus-5-5 (plain)",
+          "label": "type",
+          "model": "claude-opus-5-5",
+          "style": "plain",
+          "accuracy": 0.728,
+          "macro_f1": 0.6606839479251705,
+          "latency_ms": 643.5,
+          "cost_per_1000": 1.0328,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.09,
+          "api_errors": 0
+        },
+        {
+          "method": "claude-haiku-5-5 (plain)",
+          "label": "type",
+          "model": "claude-haiku-5-5",
+          "style": "plain",
+          "accuracy": 0.676,
+          "macro_f1": 0.6269352152364931,
+          "latency_ms": 513.6,
+          "cost_per_1000": 0.0252,
+          "cost_kind": "per ticket (zero when idle)",
+          "invalid_rate": 0.0,
+          "api_errors": 0
+        },
+        {
+          "method": "always guess the biggest label",
+          "label": "type",
+          "accuracy": 0.395,
+          "macro_f1": 0.14157706093189965,
+          "latency_ms": 0.0,
+          "train_seconds": 0.0,
+          "cost_per_1000": 0.0,
+          "cost_kind": "free (the floor)"
+        }
+      ],
+      "crossovers": {
+        "claude-haiku-5-5 (examples)": {
+          "T4 (Google Cloud, on-demand)": 7626865.67164179,
+          "T4 (Google Cloud, spot)": 4358208.955223881,
+          "L4 (Google Cloud, on-demand)": 15253731.34328358,
+          "A10G (AWS g5.xlarge, on-demand)": 21921791.04477612
+        },
+        "claude-opus-5-5 (examples)": {
+          "T4 (Google Cloud, on-demand)": 235440.47180243273,
+          "T4 (Google Cloud, spot)": 134537.41245853298,
+          "L4 (Google Cloud, on-demand)": 470880.94360486546,
+          "A10G (AWS g5.xlarge, on-demand)": 676723.184666421
+        },
+        "claude-sonnet-5-5 (examples)": {
+          "T4 (Google Cloud, on-demand)": 482439.5770392749,
+          "T4 (Google Cloud, spot)": 275679.7583081571,
+          "L4 (Google Cloud, on-demand)": 964879.1540785498,
+          "A10G (AWS g5.xlarge, on-demand)": 1386669.1842900303
+        },
+        "claude-haiku-5-5 (plain)": {
+          "T4 (Google Cloud, on-demand)": 10138888.888888888,
+          "T4 (Google Cloud, spot)": 5793650.793650794,
+          "L4 (Google Cloud, on-demand)": 20277777.777777776,
+          "A10G (AWS g5.xlarge, on-demand)": 29142063.492063493
+        },
+        "claude-opus-5-5 (plain)": {
+          "T4 (Google Cloud, on-demand)": 247385.74748257163,
+          "T4 (Google Cloud, spot)": 141363.28427575523,
+          "L4 (Google Cloud, on-demand)": 494771.49496514327,
+          "A10G (AWS g5.xlarge, on-demand)": 711057.3199070488
+        },
+        "claude-sonnet-5-5 (plain)": {
+          "T4 (Google Cloud, on-demand)": 506743.35581118596,
+          "T4 (Google Cloud, spot)": 289567.6318921063,
+          "L4 (Google Cloud, on-demand)": 1013486.7116223719,
+          "A10G (AWS g5.xlarge, on-demand)": 1456525.1884172948
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "arm": "frontier_examples",
+  "model": "claude-sonnet-5-5",
+  "label_col": "queue",
+  "n": 1000,
+  "temperature": "not set - deprecated on Claude 5.x models, so these runs cannot be made deterministic; see notes",
+  "thinking_setting": {
+    "thinking": {
+      "type": "between_tools"
+    }
+  },
+  "thinking_note": "Spelled differently per model. Haiku accepts 'disabled'; Sonnet requires 'between_tools'; Opus accepts neither and must use adaptive + effort, so on Opus thinking cannot be switched off, only turned down.",
+  "examples_in_prompt": 20,
+  "accuracy": 0.304,
+  "macro_f1": 0.23528185118952494,
+  "weighted_f1": 0.3000777367701691,
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "api_errors": 0,
+  "wall_seconds_concurrent": 115.4,
+  "workers": 8,
+  "tickets_per_second_concurrent": 8.66,
+  "latency_ms_serial": {
+    "n": 40,
+    "median": 702.7,
+    "p90": 1529.9
+  },
+  "tokens": {
+    "in": 157106,
+    "out": 8663,
+    "cache_write": 27776,
+    "cache_read": 3444224
+  },
+  "prices_usd_per_mtok": {
+    "in": 2.0,
+    "cache_write": 2.5,
+    "cache_read": 0.1,
+    "out": 10.0
+  },
+  "cost_usd_measured": 0.8147,
+  "cost_usd_per_1000_tickets": 0.8147,
+  "per_class": {
+    "Billing and Payments": {
+      "precision": 1.0,
+      "recall": 0.5510204081632653,
+      "f1-score": 0.7105263157894737,
+      "support": 98.0
+    },
+    "Customer Service": {
+      "precision": 0.24285714285714285,
+      "recall": 0.11409395973154363,
+      "f1-score": 0.1552511415525114,
+      "support": 149.0
+    },
+    "General Inquiry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "Human Resources": {
+      "precision": 1.0,
+      "recall": 0.05,
+      "f1-score": 0.09523809523809523,
+      "support": 20.0
+    },
+    "IT Support": {
+      "precision": 0.17857142857142858,
+      "recall": 0.08333333333333333,
+      "f1-score": 0.11363636363636363,
+      "support": 120.0
+    },
+    "Product Support": {
+      "precision": 0.24031007751937986,
+      "recall": 0.16847826086956522,
+      "f1-score": 0.19808306709265175,
+      "support": 184.0
+    },
+    "Returns and Exchanges": {
+      "precision": 0.125,
+      "recall": 0.04,
+      "f1-score": 0.06060606060606061,
+      "support": 50.0
+    },
+    "Sales and Pre-Sales": {
+      "precision": 0.07407407407407407,
+      "recall": 0.4375,
+      "f1-score": 0.12669683257918551,
+      "support": 32.0
+    },
+    "Service Outages and Maintenance": {
+      "precision": 0.32941176470588235,
+      "recall": 0.7,
+      "f1-score": 0.448,
+      "support": 40.0
+    },
+    "Technical Support": {
+      "precision": 0.39945652173913043,
+      "recall": 0.5017064846416383,
+      "f1-score": 0.44478063540090773,
+      "support": 293.0
+    },
+    "accuracy": 0.304,
+    "macro avg": {
+      "precision": 0.35896810094670384,
+      "recall": 0.26461324467393454,
+      "f1-score": 0.23528185118952494,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.35866894180602255,
+      "recall": 0.304,
+      "f1-score": 0.3000777367701691,
+      "support": 1000.0
+    }
+  }
+}

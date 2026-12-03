@@ -1,0 +1,117 @@
+{
+  "arm": "frontier_plain",
+  "model": "claude-sonnet-5-5",
+  "label_col": "queue",
+  "n": 1000,
+  "temperature": "not set - deprecated on Claude 5.x models, so these runs cannot be made deterministic; see notes",
+  "thinking_setting": {
+    "thinking": {
+      "type": "between_tools"
+    }
+  },
+  "thinking_note": "Spelled differently per model. Haiku accepts 'disabled'; Sonnet requires 'between_tools'; Opus accepts neither and must use adaptive + effort, so on Opus thinking cannot be switched off, only turned down.",
+  "examples_in_prompt": 0,
+  "accuracy": 0.291,
+  "macro_f1": 0.2077288200442015,
+  "weighted_f1": 0.2638471547775707,
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "api_errors": 0,
+  "wall_seconds_concurrent": 100.5,
+  "workers": 8,
+  "tickets_per_second_concurrent": 9.95,
+  "latency_ms_serial": {
+    "n": 40,
+    "median": 615.6,
+    "p90": 1315.5
+  },
+  "tokens": {
+    "in": 298106,
+    "out": 8233,
+    "cache_write": 0,
+    "cache_read": 0
+  },
+  "prices_usd_per_mtok": {
+    "in": 2.0,
+    "cache_write": 2.5,
+    "cache_read": 0.1,
+    "out": 10.0
+  },
+  "cost_usd_measured": 0.6785,
+  "cost_usd_per_1000_tickets": 0.6785,
+  "per_class": {
+    "Billing and Payments": {
+      "precision": 1.0,
+      "recall": 0.4897959183673469,
+      "f1-score": 0.6575342465753424,
+      "support": 98.0
+    },
+    "Customer Service": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 149.0
+    },
+    "General Inquiry": {
+      "precision": 0.023255813953488372,
+      "recall": 0.07142857142857142,
+      "f1-score": 0.03508771929824561,
+      "support": 14.0
+    },
+    "Human Resources": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 20.0
+    },
+    "IT Support": {
+      "precision": 0.11888111888111888,
+      "recall": 0.14166666666666666,
+      "f1-score": 0.12927756653992395,
+      "support": 120.0
+    },
+    "Product Support": {
+      "precision": 0.2537313432835821,
+      "recall": 0.09239130434782608,
+      "f1-score": 0.13545816733067728,
+      "support": 184.0
+    },
+    "Returns and Exchanges": {
+      "precision": 1.0,
+      "recall": 0.04,
+      "f1-score": 0.07692307692307693,
+      "support": 50.0
+    },
+    "Sales and Pre-Sales": {
+      "precision": 0.059602649006622516,
+      "recall": 0.28125,
+      "f1-score": 0.09836065573770492,
+      "support": 32.0
+    },
+    "Service Outages and Maintenance": {
+      "precision": 0.4,
+      "recall": 0.65,
+      "f1-score": 0.49523809523809526,
+      "support": 40.0
+    },
+    "Technical Support": {
+      "precision": 0.36538461538461536,
+      "recall": 0.5836177474402731,
+      "f1-score": 0.44940867279894875,
+      "support": 293.0
+    },
+    "accuracy": 0.291,
+    "macro avg": {
+      "precision": 0.32208555405094275,
+      "recall": 0.2350150208250684,
+      "f1-score": 0.2077288200442015,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.3342428599011665,
+      "recall": 0.291,
+      "f1-score": 0.2638471547775707,
+      "support": 1000.0
+    }
+  }
+}

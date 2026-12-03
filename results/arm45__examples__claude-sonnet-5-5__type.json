@@ -1,0 +1,81 @@
+{
+  "arm": "frontier_examples",
+  "model": "claude-sonnet-5-5",
+  "label_col": "type",
+  "n": 1000,
+  "temperature": "not set - deprecated on Claude 5.x models, so these runs cannot be made deterministic; see notes",
+  "thinking_setting": {
+    "thinking": {
+      "type": "between_tools"
+    }
+  },
+  "thinking_note": "Spelled differently per model. Haiku accepts 'disabled'; Sonnet requires 'between_tools'; Opus accepts neither and must use adaptive + effort, so on Opus thinking cannot be switched off, only turned down.",
+  "examples_in_prompt": 8,
+  "accuracy": 0.748,
+  "macro_f1": 0.7685451364054685,
+  "weighted_f1": 0.750227326910524,
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "api_errors": 0,
+  "wall_seconds_concurrent": 110.1,
+  "workers": 8,
+  "tickets_per_second_concurrent": 9.09,
+  "latency_ms_serial": {
+    "n": 40,
+    "median": 715.0,
+    "p90": 1464.3
+  },
+  "tokens": {
+    "in": 157106,
+    "out": 4613,
+    "cache_write": 11360,
+    "cache_read": 1408640
+  },
+  "prices_usd_per_mtok": {
+    "in": 2.0,
+    "cache_write": 2.5,
+    "cache_read": 0.1,
+    "out": 10.0
+  },
+  "cost_usd_measured": 0.5296,
+  "cost_usd_per_1000_tickets": 0.5296,
+  "per_class": {
+    "Change": {
+      "precision": 0.9893617021276596,
+      "recall": 0.8230088495575221,
+      "f1-score": 0.8985507246376812,
+      "support": 113.0
+    },
+    "Incident": {
+      "precision": 0.7350427350427351,
+      "recall": 0.6531645569620254,
+      "f1-score": 0.6916890080428955,
+      "support": 395.0
+    },
+    "Problem": {
+      "precision": 0.4847328244274809,
+      "recall": 0.5720720720720721,
+      "f1-score": 0.5247933884297521,
+      "support": 222.0
+    },
+    "Request": {
+      "precision": 0.9215017064846417,
+      "recall": 1.0,
+      "f1-score": 0.9591474245115453,
+      "support": 270.0
+    },
+    "accuracy": 0.748,
+    "macro avg": {
+      "precision": 0.7826597420206294,
+      "recall": 0.7620613696479049,
+      "f1-score": 0.7685451364054685,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.7585559004560599,
+      "recall": 0.748,
+      "f1-score": 0.750227326910524,
+      "support": 1000.0
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "arm": "frontier_plain",
   "model": "claude-opus-5-5",
   "label_col": "type",
-  "n": 6,
+  "n": 1000,
   "temperature": "not set - deprecated on Claude 5.x models, so these runs cannot be made deterministic; see notes",
   "thinking_setting": {
     "thinking": {
@@ -14,23 +14,23 @@
   },
   "thinking_note": "Spelled differently per model. Haiku accepts 'disabled'; Sonnet requires 'between_tools'; Opus accepts neither and must use adaptive + effort, so on Opus thinking cannot be switched off, only turned down.",
   "examples_in_prompt": 0,
-  "accuracy": 0.8333333333333334,
-  "macro_f1": 0.8666666666666667,
-  "weighted_f1": 0.8333333333333334,
-  "invalid_outputs": 0,
-  "invalid_rate": 0.0,
+  "accuracy": 0.728,
+  "macro_f1": 0.6606839479251705,
+  "weighted_f1": 0.6899566933006317,
+  "invalid_outputs": 90,
+  "invalid_rate": 0.09,
   "api_errors": 0,
-  "wall_seconds_concurrent": 1.9,
-  "workers": 3,
-  "tickets_per_second_concurrent": 3.15,
+  "wall_seconds_concurrent": 88.3,
+  "workers": 8,
+  "tickets_per_second_concurrent": 11.32,
   "latency_ms_serial": {
-    "n": 2,
-    "median": 715.3,
-    "p90": 715.3
+    "n": 40,
+    "median": 643.5,
+    "p90": 1193.4
   },
   "tokens": {
-    "in": 1102,
-    "out": 29,
+    "in": 230106,
+    "out": 5620,
     "cache_write": 0,
     "cache_read": 0
   },
@@ -40,39 +40,45 @@
     "cache_read": 0.2,
     "out": 20.0
   },
-  "cost_usd_measured": 0.005,
-  "cost_usd_per_1000_tickets": 0.8313,
+  "cost_usd_measured": 1.0328,
+  "cost_usd_per_1000_tickets": 1.0328,
   "per_class": {
+    "Change": {
+      "precision": 0.9824561403508771,
+      "recall": 0.49557522123893805,
+      "f1-score": 0.6588235294117647,
+      "support": 113.0
+    },
     "Incident": {
-      "precision": 0.6666666666666666,
-      "recall": 1.0,
-      "f1-score": 0.8,
-      "support": 2.0
+      "precision": 0.6496350364963503,
+      "recall": 0.9012658227848102,
+      "f1-score": 0.7550371155885471,
+      "support": 395.0
     },
     "Problem": {
-      "precision": 1.0,
-      "recall": 0.6666666666666666,
-      "f1-score": 0.8,
-      "support": 3.0
+      "precision": 0.5609756097560976,
+      "recall": 0.2072072072072072,
+      "f1-score": 0.3026315789473684,
+      "support": 222.0
     },
     "Request": {
-      "precision": 1.0,
+      "precision": 0.8626198083067093,
       "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
+      "f1-score": 0.9262435677530018,
+      "support": 270.0
     },
-    "accuracy": 0.8333333333333334,
+    "accuracy": 0.728,
     "macro avg": {
-      "precision": 0.8888888888888888,
-      "recall": 0.8888888888888888,
-      "f1-score": 0.8666666666666667,
-      "support": 6.0
+      "precision": 0.7639216487275086,
+      "recall": 0.6510120628077388,
+      "f1-score": 0.6606839479251705,
+      "support": 1000.0
     },
     "weighted avg": {
-      "precision": 0.8888888888888888,
-      "recall": 0.8333333333333334,
-      "f1-score": 0.8333333333333334,
-      "support": 6.0
+      "precision": 0.7250673168843728,
+      "recall": 0.728,
+      "f1-score": 0.6899566933006317,
+      "support": 1000.0
     }
   }
 }

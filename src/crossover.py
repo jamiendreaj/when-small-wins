@@ -41,10 +41,12 @@ def load_all() -> dict:
     out: dict[str, list[dict]] = {"laptop": [], "self_hosted": [], "api": []}
     for f in sorted(RES.glob("arm1_wordcount__*.json")):
         d = json.loads(f.read_text())
+        # older result files predate the label_col field; the filename is authoritative
+        lbl = d.get("label_col") or f.stem.split("__")[-1]
         a = d["arms"]["tfidf"]
         out["laptop"].append({
             "method": "word counting (TF-IDF + linear)",
-            "label": d["label_col"],
+            "label": lbl,
             "accuracy": a["test_small"]["accuracy"],
             "macro_f1": a["test_small"]["macro_f1"],
             "accuracy_full_test": a["test"]["accuracy"],
@@ -56,7 +58,7 @@ def load_all() -> dict:
         })
         out["laptop"].append({
             "method": "always guess the biggest label",
-            "label": d["label_col"],
+            "label": lbl,
             "accuracy": d["arms"]["majority_guess"]["test_small"]["accuracy"],
             "macro_f1": d["arms"]["majority_guess"]["test_small"]["macro_f1"],
             "latency_ms": 0.0, "train_seconds": 0.0,

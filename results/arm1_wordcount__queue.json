@@ -1,0 +1,126 @@
+{
+  "seed": 42,
+  "arms": {
+    "majority_guess": {
+      "description": "always answer the most common team",
+      "test": {
+        "accuracy": 0.2925848198670864,
+        "macro_f1": 0.045271275876065484,
+        "weighted_f1": 0.13245688097351793
+      },
+      "test_small": {
+        "accuracy": 0.293,
+        "macro_f1": 0.04532095901005414,
+        "weighted_f1": 0.13279040989945864
+      }
+    },
+    "tfidf": {
+      "description": "TF-IDF word_1_2 + linsvc, no AI model",
+      "chosen_on_validation": {
+        "vectorizer": "word_1_2",
+        "classifier": "linsvc",
+        "val_macro_f1": 0.532706314975997
+      },
+      "train_seconds": 5.78,
+      "predict_batch_seconds_for_test": 0.893,
+      "predict_ms_per_ticket_one_at_a_time": 1.29,
+      "test": {
+        "accuracy": 0.5862189576775096,
+        "macro_f1": 0.5411737520521512,
+        "weighted_f1": 0.5779318658821577
+      },
+      "test_small": {
+        "accuracy": 0.572,
+        "macro_f1": 0.5439420615084364,
+        "weighted_f1": 0.5666323294998915
+      },
+      "per_class_test": {
+        "Billing and Payments": {
+          "precision": 0.8604166666666667,
+          "recall": 0.7414721723518851,
+          "f1-score": 0.7965284474445516,
+          "support": 557.0
+        },
+        "Customer Service": {
+          "precision": 0.5231481481481481,
+          "recall": 0.5292740046838408,
+          "f1-score": 0.5261932479627474,
+          "support": 854.0
+        },
+        "General Inquiry": {
+          "precision": 1.0,
+          "recall": 0.20987654320987653,
+          "f1-score": 0.3469387755102041,
+          "support": 81.0
+        },
+        "Human Resources": {
+          "precision": 0.9722222222222222,
+          "recall": 0.30434782608695654,
+          "f1-score": 0.46357615894039733,
+          "support": 115.0
+        },
+        "IT Support": {
+          "precision": 0.5564356435643565,
+          "recall": 0.4090247452692867,
+          "f1-score": 0.4714765100671141,
+          "support": 687.0
+        },
+        "Product Support": {
+          "precision": 0.5247148288973384,
+          "recall": 0.5252140818268316,
+          "f1-score": 0.5249643366619116,
+          "support": 1051.0
+        },
+        "Returns and Exchanges": {
+          "precision": 0.8583333333333333,
+          "recall": 0.3576388888888889,
+          "f1-score": 0.5049019607843137,
+          "support": 288.0
+        },
+        "Sales and Pre-Sales": {
+          "precision": 0.8793103448275862,
+          "recall": 0.2786885245901639,
+          "f1-score": 0.42323651452282157,
+          "support": 183.0
+        },
+        "Service Outages and Maintenance": {
+          "precision": 0.8156424581005587,
+          "recall": 0.6375545851528385,
+          "f1-score": 0.7156862745098039,
+          "support": 229.0
+        },
+        "Technical Support": {
+          "precision": 0.5409223099293726,
+          "recall": 0.7782426778242678,
+          "f1-score": 0.638235294117647,
+          "support": 1673.0
+        },
+        "accuracy": 0.5862189576775096,
+        "macro avg": {
+          "precision": 0.7531145955689583,
+          "recall": 0.4771334049884836,
+          "f1-score": 0.5411737520521512,
+          "support": 5718.0
+        },
+        "weighted avg": {
+          "precision": 0.621271715674631,
+          "recall": 0.5862189576775096,
+          "f1-score": 0.5779318658821577,
+          "support": 5718.0
+        }
+      },
+      "by_language": {
+        "de": {
+          "accuracy": 0.5103135313531353,
+          "macro_f1": 0.4271789886771156,
+          "weighted_f1": 0.4948262961509946
+        },
+        "en": {
+          "accuracy": 0.6420765027322405,
+          "macro_f1": 0.6114378029186882,
+          "weighted_f1": 0.6363589389589027
+        }
+      }
+    }
+  }
+}

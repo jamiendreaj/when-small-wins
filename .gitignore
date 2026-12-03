@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+
+# The ticket data is CC BY-NC 4.0 and not ours to redistribute.
+# Run src/download_data.py to fetch it.
+data/*.csv
+data/splits/*.csv
+
+# Model weights are large; published separately.
+lora_adapter/
+*.zip

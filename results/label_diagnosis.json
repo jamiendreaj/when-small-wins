@@ -1,0 +1,228 @@
+{
+  "labels": [
+    "Billing and Payments",
+    "Customer Service",
+    "General Inquiry",
+    "Human Resources",
+    "IT Support",
+    "Product Support",
+    "Returns and Exchanges",
+    "Sales and Pre-Sales",
+    "Service Outages and Maintenance",
+    "Technical Support"
+  ],
+  "confusion": [
+    [
+      413,
+      48,
+      0,
+      0,
+      12,
+      24,
+      1,
+      0,
+      0,
+      59
+    ],
+    [
+      17,
+      452,
+      0,
+      0,
+      33,
+      124,
+      4,
+      2,
+      1,
+      221
+    ],
+    [
+      0,
+      16,
+      17,
+      0,
+      4,
+      19,
+      0,
+      1,
+      0,
+      24
+    ],
+    [
+      0,
+      12,
+      0,
+      35,
+      8,
+      12,
+      0,
+      0,
+      1,
+      47
+    ],
+    [
+      3,
+      60,
+      0,
+      1,
+      281,
+      64,
+      1,
+      0,
+      9,
+      268
+    ],
+    [
+      14,
+      109,
+      0,
+      0,
+      52,
+      552,
+      4,
+      2,
+      4,
+      314
+    ],
+    [
+      9,
+      32,
+      0,
+      0,
+      13,
+      54,
+      103,
+      0,
+      2,
+      75
+    ],
+    [
+      5,
+      37,
+      0,
+      0,
+      9,
+      34,
+      1,
+      51,
+      1,
+      45
+    ],
+    [
+      3,
+      8,
+      0,
+      0,
+      13,
+      6,
+      1,
+      0,
+      146,
+      52
+    ],
+    [
+      16,
+      90,
+      0,
+      0,
+      80,
+      163,
+      5,
+      2,
+      15,
+      1302
+    ]
+  ],
+  "top_confusions": [
+    {
+      "share": 0.40869565217391307,
+      "n": 47,
+      "true": "Human Resources",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.3901018922852984,
+      "n": 268,
+      "true": "IT Support",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.2987630827783064,
+      "n": 314,
+      "true": "Product Support",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.2962962962962963,
+      "n": 24,
+      "true": "General Inquiry",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.2604166666666667,
+      "n": 75,
+      "true": "Returns and Exchanges",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.25878220140515223,
+      "n": 221,
+      "true": "Customer Service",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.2459016393442623,
+      "n": 45,
+      "true": "Sales and Pre-Sales",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.2345679012345679,
+      "n": 19,
+      "true": "General Inquiry",
+      "pred": "Product Support"
+    },
+    {
+      "share": 0.22707423580786026,
+      "n": 52,
+      "true": "Service Outages and Maintenance",
+      "pred": "Technical Support"
+    },
+    {
+      "share": 0.20218579234972678,
+      "n": 37,
+      "true": "Sales and Pre-Sales",
+      "pred": "Customer Service"
+    },
+    {
+      "share": 0.19753086419753085,
+      "n": 16,
+      "true": "General Inquiry",
+      "pred": "Customer Service"
+    },
+    {
+      "share": 0.1875,
+      "n": 54,
+      "true": "Returns and Exchanges",
+      "pred": "Product Support"
+    },
+    {
+      "share": 0.18579234972677597,
+      "n": 34,
+      "true": "Sales and Pre-Sales",
+      "pred": "Product Support"
+    },
+    {
+      "share": 0.1451990632318501,
+      "n": 124,
+      "true": "Customer Service",
+      "pred": "Product Support"
+    },
+    {
+      "share": 0.1111111111111111,
+      "n": 32,
+      "true": "Returns and Exchanges",
+      "pred": "Customer Service"
+    }
+  ]
+}

@@ -1,45 +1,173 @@
 # when-small-wins
 
-**The question:** everyone publishes "my small fine-tuned model matched the big
-expensive one, for a fraction of the cost." Nobody publishes where that stops
-being true.
+Everyone publishes *"my small fine-tuned model matched the big expensive one,
+for a fraction of the cost."* Nobody publishes where that stops being true.
 
-This measures it. One task, one fixed set of tickets, five ways of doing the job,
-all judged on identical test data:
+This measures it. One task, one frozen test set, every rung of the ladder, and
+every cost read off the actual bill rather than estimated.
 
-| # | method | where it runs | cost to run |
-|---|--------|---------------|-------------|
-| 1 | word counting, no AI (TF-IDF + linear model) | laptop CPU | nothing |
-| 2 | a small text sorter we train (XLM-RoBERTa base) | free Colab GPU | GPU time |
-| 3 | a small generative model we train (Qwen2.5-1.5B + LoRA) | free Colab GPU | GPU time |
-| 4 | a frontier model, asked plainly | API | per call |
-| 5 | a frontier model, asked properly with examples | API | per call |
+**The result was not the one expected.** On this task the ladder runs the wrong
+way: each rung costs more than the one above it and scores worse. Free word
+counting on a six-year-old laptop beat a fine-tuned transformer on a rented GPU,
+and beat every hosted frontier model, on both labels.
 
-Reported for each: how right it was, how fast, and what it costs per thousand
-tickets. Then the number nobody publishes: **the volume at which each option
-becomes the cheapest way to hit a given accuracy bar.**
+## The headline
 
-## The thing we found before we spent any money
+Macro-F1 on a held-out, stratified 1,000-ticket test set. Every method is graded
+on the identical rows. Cost is per 1,000 tickets, measured from token counts
+returned by the API and multiplied by published list prices. Latency is the
+median of serial, one-ticket-at-a-time calls, which is what a live product pays.
 
-The dataset has two labels on the same ticket text. One is clean, one is not.
+### The clean label (`type`, 4 classes)
 
-- `type` (4 answers) is **learnable**: word counting alone scores 0.871 macro-F1.
-- `queue` (10 answers) is **not**: the same method scores 0.541, because the
-  labels are wrong. A ticket reading *"the investment optimization tool
+| method | accuracy | macro-F1 | latency | cost / 1k |
+|---|---|---|---|---|
+| **word counting (TF-IDF + linear SVC), laptop CPU** | 0.874 | **0.880** | **2.4 ms** | **nothing** |
+| fine-tuned encoder (XLM-RoBERTa-base, 278M), Tesla T4 | 0.842 | 0.856 | 16.6 ms | GPU by the hour |
+| Sonnet, few-shot | 0.748 | 0.769 | 715 ms | $0.5296 |
+| Haiku, few-shot | 0.724 | 0.729 | 723 ms | $0.0335 |
+| Opus, few-shot | 0.745 | 0.726 | 800 ms | $1.0852 |
+| Sonnet, plain prompt | 0.751 | 0.724 | 612 ms | $0.5042 |
+| Opus, plain prompt | 0.728 | 0.661 | 644 ms | $1.0328 |
+| Haiku, plain prompt | 0.676 | 0.627 | 514 ms | $0.0252 |
+| always guess the largest class | 0.395 | 0.142 | - | nothing |
+
+Word counting trains in **4 seconds** on a laptop CPU. The encoder took **19
+minutes** on a rented T4 to land 2.4 macro-F1 points lower. The most expensive
+hosted model costs **$1.09 per thousand** to score 15 points lower than free.
+
+### The dirty label (`queue`, 10 classes)
+
+| method | accuracy | macro-F1 | latency | cost / 1k |
+|---|---|---|---|---|
+| **word counting, laptop CPU** | 0.572 | **0.544** | **1.3 ms** | **nothing** |
+| Sonnet, few-shot | 0.304 | 0.235 | 703 ms | $0.8147 |
+| Haiku, few-shot | 0.286 | 0.223 | 685 ms | $0.0579 |
+| Opus, few-shot | 0.354 | 0.211 | 753 ms | $1.6298 |
+| Sonnet, plain prompt | 0.291 | 0.208 | 616 ms | $0.6785 |
+| Haiku, plain prompt | 0.263 | 0.207 | 693 ms | $0.0339 |
+| Opus, plain prompt | 0.337 | 0.188 | 656 ms | $1.4074 |
+| always guess the largest class | 0.293 | 0.045 | - | nothing |
+
+Here the free method wins by more than **double**.
+
+## Why free wins, and what it actually means
+
+The prediction written down before these runs was that on the dirty label every
+method would collapse to the same poor score, because no method can learn labels
+that are not real. **That prediction was wrong**, and being wrong is the
+interesting part.
+
+Word counting fits **20,010 of this company's own labelled tickets**. It does not
+need the labels to be sensible. It learns the filing habits as they are,
+arbitrary ones included, because an arbitrary habit applied consistently is just
+another pattern. The frontier model sees at most twenty examples and otherwise
+brings general judgment about where a ticket belongs. When the filing system is
+not sensible, that judgment is punished. The expensive model is marked wrong for
+being right.
+
+> Noise is learnable. A weak method trained on your history beats a strong one
+> that was not, because nothing is cleverer about your quirks than your own past.
+
+This is the opposite of the usual framing, where the small model is a cheap
+approximation of the big one. Here the small model has access to something the
+big one does not: **the specific, unreasoning, institutional habits of this
+organisation.** That is not a quality the frontier model lacks through weakness.
+It is a quality it lacks through not having been shown them.
+
+## The reliability finding the price list does not show
+
+Every arm was asked to reply with exactly one label and nothing else. Outputs
+that were not a valid label, counted out of 1,000:
+
+| model | `type` plain | `type` few-shot | `queue` plain | `queue` few-shot |
+|---|---|---|---|---|
+| Haiku | 0 | 0 | 4 | 0 |
+| Sonnet | 0 | 0 | 0 | 0 |
+| **Opus** | **90** | **113** | **345** | **71** |
+
+On one run, **a third of the most expensive model's answers were unusable.**
+
+The cause is structural rather than random. Extended thinking cannot be disabled
+on Opus, only turned down (`{"type": "adaptive"}` plus `output_config.effort`),
+while Haiku accepts `{"type": "disabled"}` and Sonnet accepts
+`{"type": "between_tools"}`. Left thinking, the model reasons aloud where one
+word was requested. The most expensive option therefore carries a reliability
+floor as well as a cost floor, and neither appears on a pricing page.
+
+## The crossover
+
+Self-hosting rents a GPU by the hour whether tickets arrive or not. A hosted API
+charges per ticket and nothing when idle. Fixed cost and variable cost cross at
+exactly one volume:
+
+```
+monthly_tickets* = (gpu_hourly * 730) / (api_cost_per_1000 / 1000)
+```
+
+Full table in `results/crossover.json`. The short version for this task: against
+the cheapest hosted model, self-hosting needs roughly **10 million tickets a
+month** before it pays. Against the most expensive, about **235,000**.
+
+One T4 running the fine-tuned encoder serves 425 tickets a second, about 1.1
+billion a month, so throughput is never what decides this. The practical saving
+is not *"train your own."* It is *"stop paying frontier prices for a job that a
+four-second laptop model does better."*
+
+## How the study was kept honest
+
+- **One split, made once, written to disk, loaded by every arm.** Seed 42,
+  stratified. A comparison across different test rows is worthless.
+- **Tuned on validation, reported once on test.** Three vectorisers and two
+  classifiers were compared on validation only.
+- **macro-F1, not accuracy.** The classes are lopsided: Technical Support has
+  8,362 rows against General Inquiry's 405. Always guessing the largest class
+  scores 0.293 accuracy on `queue` but 0.045 macro-F1.
+- **Costs measured, not estimated.** Token counts come from `response.usage`,
+  including cache reads and writes, times published list prices.
+- **Few-shot examples drawn only from the training split**, so no test ticket is
+  ever shown to a model that is then graded on it.
+- **A 1,000-row stratified subset of the test set** is the common ground, so the
+  paid arms stay affordable and every arm is compared on identical rows.
+
+## The label-quality check that reshaped the study
+
+Run before any money was spent. The dataset carries two labels on the same text.
+
+- `type` (4 classes) is learnable: word counting alone reaches 0.880 macro-F1.
+- `queue` (10 classes) is not: the same method reaches 0.544, because the labels
+  disagree with the text. A ticket reading *"the investment optimization tool
   encountered a crash during data analysis"* is filed under **Human Resources**.
 
-So the study runs on both, which turns it into a sharper question:
+Every class leaks into Technical Support (Human Resources sends 40.9% of its
+tickets there). Merging the three technical queues does not help: macro-F1 falls
+from 0.541 to 0.505. The text is fine. The taxonomy is not.
 
-> Does paying for a bigger model rescue you from bad labels?
+That is worth saying precisely, because *"the labels are wrong"* describes a
+column, and the real object is a decision: somebody had the authority to define
+what each department owns, and the definitions have drifted from what the work
+actually is. It is not a one-time cleanup. Taxonomies drift every time a company
+reorganises, so it needs an owner, not a fix.
+
+Running the study on both labels turns it into a sharper question: **does paying
+for a bigger model rescue you from bad labels?** It does not. It makes it worse.
 
 ## Honest limitations
 
 - The tickets are **synthetic**, generated rather than collected from real
-  customers. Absolute scores will not transfer to a real helpdesk. The
-  *ranking* of methods and the *shape* of the cost curve should.
-- One dataset, one language pair (English and German), one task family.
-- `queue` label noise is demonstrated by example, not quantified against a
+  customers. Absolute scores will not transfer to a real helpdesk. The ranking of
+  methods and the shape of the cost curve should.
+- One dataset, one language pair (English and German), one task family. German
+  and English agree closely on every arm, so this is not one language carrying
+  the result, but it is still one pair.
+- Label noise in `queue` is **demonstrated by example, not quantified** against a
   human-relabelled gold set.
+- `temperature` is deprecated on these models, so the API runs **cannot be made
+  deterministic** and would vary slightly on a rerun.
+- This is a **short-answer classification** task. Work with long generated output
+  shifts the cost arithmetic, because output tokens dominate the bill.
+- GPU hourly rates used in the crossover are **not yet verified** against the
+  provider pricing pages. See the note in `src/crossover.py`.
 
 ## Data
 
@@ -50,17 +178,22 @@ python src/download_data.py     # fetch from Hugging Face
 python src/split.py             # one fixed seeded split, used by every arm
 ```
 
-Source: [Tobi-Bueck/customer-support-tickets](https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets)
-(28,587 rows, DOI 10.57967/hf/6184). The same file used in
-[arXiv:2603.27355](https://arxiv.org/pdf/2603.27355).
+Source: [Tobi-Bueck/customer-support-tickets](https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets),
+28,587 usable rows after cleaning, licensed CC BY-NC 4.0, DOI
+[10.57967/hf/6184](https://doi.org/10.57967/hf/6184).
 
 ## Running it
 
 ```
+python src/diagnose_labels.py                  # the label-quality check
 python src/arm1_wordcount.py --label type      # arm 1, clean label
 python src/arm1_wordcount.py --label queue     # arm 1, dirty label
-python src/diagnose_labels.py                  # the label-quality check
+bash   src/run_all_api.sh                      # arms 4 and 5, costs real money
+python src/crossover.py                        # the comparison and the crossover
 ```
 
-Arms 2 and 3: `notebooks/train_small_models.ipynb` on a free Colab T4.
-Set `LABEL_COL` and run once per label.
+Arms 2 and 3 are in `notebooks/train_small_models.ipynb`, on a free Colab T4. Set
+`LABEL_COL` at the top and run the notebook once per label.
+
+The API arms need `ANTHROPIC_API_KEY` in the environment. Twelve runs of 1,000
+tickets each cost about $8 in total.

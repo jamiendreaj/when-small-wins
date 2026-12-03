@@ -1,0 +1,76 @@
+{
+  "arm": "frontier_plain",
+  "model": "claude-haiku-5-5",
+  "label_col": "type",
+  "n": 1000,
+  "temperature": "not set - deprecated on Claude 5.x models, so these runs cannot be made deterministic; see notes",
+  "thinking": "disabled - single-label classification needs no reasoning, and leaving it on bills output tokens for hidden text we discard",
+  "examples_in_prompt": 0,
+  "accuracy": 0.676,
+  "macro_f1": 0.6269352152364931,
+  "weighted_f1": 0.6632049241904585,
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "api_errors": 0,
+  "wall_seconds_concurrent": 82.9,
+  "workers": 8,
+  "tickets_per_second_concurrent": 12.06,
+  "latency_ms_serial": {
+    "n": 40,
+    "median": 513.6,
+    "p90": 1127.0
+  },
+  "tokens": {
+    "in": 229106,
+    "out": 4604,
+    "cache_write": 0,
+    "cache_read": 0
+  },
+  "prices_usd_per_mtok": {
+    "in": 0.1,
+    "cache_write": 0.125,
+    "cache_read": 0.01,
+    "out": 0.5
+  },
+  "cost_usd_measured": 0.0252,
+  "cost_usd_per_1000_tickets": 0.0252,
+  "per_class": {
+    "Change": {
+      "precision": 0.9473684210526315,
+      "recall": 0.3185840707964602,
+      "f1-score": 0.4768211920529801,
+      "support": 113.0
+    },
+    "Incident": {
+      "precision": 0.71875,
+      "recall": 0.640506329113924,
+      "f1-score": 0.677376171352075,
+      "support": 395.0
+    },
+    "Problem": {
+      "precision": 0.4642857142857143,
+      "recall": 0.527027027027027,
+      "f1-score": 0.4936708860759494,
+      "support": 222.0
+    },
+    "Request": {
+      "precision": 0.7541899441340782,
+      "recall": 1.0,
+      "f1-score": 0.8598726114649682,
+      "support": 270.0
+    },
+    "accuracy": 0.676,
+    "macro avg": {
+      "precision": 0.721148519868106,
+      "recall": 0.6215293567343527,
+      "f1-score": 0.6269352152364931,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.6976615950665771,
+      "recall": 0.676,
+      "f1-score": 0.6632049241904585,
+      "support": 1000.0
+    }
+  }
+}

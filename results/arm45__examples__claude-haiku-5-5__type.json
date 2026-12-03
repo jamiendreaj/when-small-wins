@@ -1,0 +1,76 @@
+{
+  "arm": "frontier_examples",
+  "model": "claude-haiku-5-5",
+  "label_col": "type",
+  "n": 1000,
+  "temperature": "not set - deprecated on Claude 5.x models, so these runs cannot be made deterministic; see notes",
+  "thinking": "disabled - single-label classification needs no reasoning, and leaving it on bills output tokens for hidden text we discard",
+  "examples_in_prompt": 8,
+  "accuracy": 0.724,
+  "macro_f1": 0.7292541703163194,
+  "weighted_f1": 0.724821747640271,
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "api_errors": 0,
+  "wall_seconds_concurrent": 98.1,
+  "workers": 8,
+  "tickets_per_second_concurrent": 10.19,
+  "latency_ms_serial": {
+    "n": 40,
+    "median": 722.6,
+    "p90": 1165.2
+  },
+  "tokens": {
+    "in": 157106,
+    "out": 4613,
+    "cache_write": 11360,
+    "cache_read": 1408640
+  },
+  "prices_usd_per_mtok": {
+    "in": 0.1,
+    "cache_write": 0.125,
+    "cache_read": 0.01,
+    "out": 0.5
+  },
+  "cost_usd_measured": 0.0335,
+  "cost_usd_per_1000_tickets": 0.0335,
+  "per_class": {
+    "Change": {
+      "precision": 0.9863013698630136,
+      "recall": 0.6371681415929203,
+      "f1-score": 0.7741935483870968,
+      "support": 113.0
+    },
+    "Incident": {
+      "precision": 0.7469512195121951,
+      "recall": 0.620253164556962,
+      "f1-score": 0.677731673582296,
+      "support": 395.0
+    },
+    "Problem": {
+      "precision": 0.4807017543859649,
+      "recall": 0.6171171171171171,
+      "f1-score": 0.5404339250493096,
+      "support": 222.0
+    },
+    "Request": {
+      "precision": 0.8598726114649682,
+      "recall": 1.0,
+      "f1-score": 0.9246575342465754,
+      "support": 270.0
+    },
+    "accuracy": 0.724,
+    "macro avg": {
+      "precision": 0.7684567388065355,
+      "recall": 0.7186346058167499,
+      "f1-score": 0.7292541703163194,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.7453791810710633,
+      "recall": 0.724,
+      "f1-score": 0.724821747640271,
+      "support": 1000.0
+    }
+  }
+}

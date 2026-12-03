@@ -10,3 +10,4 @@ data/splits/*.csv
 # Model weights are large; published separately.
 lora_adapter/
 *.zip
+.DS_Store

@@ -1,0 +1,112 @@
+{
+  "arm": "frontier_examples",
+  "model": "claude-haiku-5-5",
+  "label_col": "queue",
+  "n": 1000,
+  "temperature": "not set - deprecated on Claude 5.x models, so these runs cannot be made deterministic; see notes",
+  "thinking": "disabled - single-label classification needs no reasoning, and leaving it on bills output tokens for hidden text we discard",
+  "examples_in_prompt": 20,
+  "accuracy": 0.286,
+  "macro_f1": 0.22289391079099885,
+  "weighted_f1": 0.28085155082561847,
+  "invalid_outputs": 0,
+  "invalid_rate": 0.0,
+  "api_errors": 0,
+  "wall_seconds_concurrent": 98.0,
+  "workers": 8,
+  "tickets_per_second_concurrent": 10.21,
+  "latency_ms_serial": {
+    "n": 40,
+    "median": 684.8,
+    "p90": 972.5
+  },
+  "tokens": {
+    "in": 157106,
+    "out": 8635,
+    "cache_write": 27776,
+    "cache_read": 3444224
+  },
+  "prices_usd_per_mtok": {
+    "in": 0.1,
+    "cache_write": 0.125,
+    "cache_read": 0.01,
+    "out": 0.5
+  },
+  "cost_usd_measured": 0.0579,
+  "cost_usd_per_1000_tickets": 0.0579,
+  "per_class": {
+    "Billing and Payments": {
+      "precision": 1.0,
+      "recall": 0.5204081632653061,
+      "f1-score": 0.6845637583892618,
+      "support": 98.0
+    },
+    "Customer Service": {
+      "precision": 0.2857142857142857,
+      "recall": 0.026845637583892617,
+      "f1-score": 0.049079754601226995,
+      "support": 149.0
+    },
+    "General Inquiry": {
+      "precision": 0.030303030303030304,
+      "recall": 0.07142857142857142,
+      "f1-score": 0.0425531914893617,
+      "support": 14.0
+    },
+    "Human Resources": {
+      "precision": 1.0,
+      "recall": 0.05,
+      "f1-score": 0.09523809523809523,
+      "support": 20.0
+    },
+    "IT Support": {
+      "precision": 0.12280701754385964,
+      "recall": 0.058333333333333334,
+      "f1-score": 0.07909604519774012,
+      "support": 120.0
+    },
+    "Product Support": {
+      "precision": 0.2048780487804878,
+      "recall": 0.22826086956521738,
+      "f1-score": 0.2159383033419023,
+      "support": 184.0
+    },
+    "Returns and Exchanges": {
+      "precision": 1.0,
+      "recall": 0.02,
+      "f1-score": 0.0392156862745098,
+      "support": 50.0
+    },
+    "Sales and Pre-Sales": {
+      "precision": 0.055793991416309016,
+      "recall": 0.40625,
+      "f1-score": 0.09811320754716982,
+      "support": 32.0
+    },
+    "Service Outages and Maintenance": {
+      "precision": 0.4,
+      "recall": 0.6,
+      "f1-score": 0.48,
+      "support": 40.0
+    },
+    "Technical Support": {
+      "precision": 0.4115942028985507,
+      "recall": 0.48464163822525597,
+      "f1-score": 0.445141065830721,
+      "support": 293.0
+    },
+    "accuracy": 0.286,
+    "macro avg": {
+      "precision": 0.4511090576656523,
+      "recall": 0.2466168213401577,
+      "f1-score": 0.22289391079099885,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.40181258325114116,
+      "recall": 0.286,
+      "f1-score": 0.28085155082561847,
+      "support": 1000.0
+    }
+  }
+}

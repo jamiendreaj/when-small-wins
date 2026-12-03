@@ -1,0 +1,91 @@
+{
+  "seed": 42,
+  "label_col": "type",
+  "arms": {
+    "majority_guess": {
+      "description": "always answer the most common label",
+      "test": {
+        "accuracy": 0.41273172437915356,
+        "macro_f1": 0.14607576132706115,
+        "weighted_f1": 0.2411604034500625
+      },
+      "test_small": {
+        "accuracy": 0.395,
+        "macro_f1": 0.14157706093189965,
+        "weighted_f1": 0.22369175627240145
+      }
+    },
+    "tfidf": {
+      "description": "TF-IDF word_1_2 + linsvc, no AI model",
+      "chosen_on_validation": {
+        "vectorizer": "word_1_2",
+        "classifier": "linsvc",
+        "val_macro_f1": 0.8713257631880682
+      },
+      "train_seconds": 3.98,
+      "predict_batch_seconds_for_test": 0.845,
+      "predict_ms_per_ticket_one_at_a_time": 2.42,
+      "test": {
+        "accuracy": 0.8716334382651276,
+        "macro_f1": 0.8708258523629933,
+        "weighted_f1": 0.8664417058697386
+      },
+      "test_small": {
+        "accuracy": 0.874,
+        "macro_f1": 0.8799700045133156,
+        "weighted_f1": 0.8698793585606269
+      },
+      "per_class_test": {
+        "Change": {
+          "precision": 0.9931153184165232,
+          "recall": 0.9616666666666667,
+          "f1-score": 0.9771380186282811,
+          "support": 600.0
+        },
+        "Incident": {
+          "precision": 0.8112495281238203,
+          "recall": 0.910593220338983,
+          "f1-score": 0.8580555000998203,
+          "support": 2360.0
+        },
+        "Problem": {
+          "precision": 0.764505119453925,
+          "recall": 0.5743589743589743,
+          "f1-score": 0.6559297218155198,
+          "support": 1170.0
+        },
+        "Request": {
+          "precision": 0.9857054070851461,
+          "recall": 0.9987405541561712,
+          "f1-score": 0.9921801689083516,
+          "support": 1588.0
+        },
+        "accuracy": 0.8716334382651276,
+        "macro avg": {
+          "precision": 0.8886438432698538,
+          "recall": 0.8613398538801988,
+          "f1-score": 0.8708258523629933,
+          "support": 5718.0
+        },
+        "weighted avg": {
+          "precision": 0.8692181276030841,
+          "recall": 0.8716334382651276,
+          "f1-score": 0.8664417058697386,
+          "support": 5718.0
+        }
+      },
+      "by_language": {
+        "de": {
+          "accuracy": 0.8432343234323433,
+          "macro_f1": 0.8402432733262464,
+          "weighted_f1": 0.8350902523797291
+        },
+        "en": {
+          "accuracy": 0.8925318761384335,
+          "macro_f1": 0.89302193479781,
+          "weighted_f1": 0.8890649163051773
+        }
+      }
+    }
+  }
+}

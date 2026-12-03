@@ -30,6 +30,7 @@ median of serial, one-ticket-at-a-time calls, which is what a live product pays.
 | Sonnet, plain prompt | 0.751 | 0.724 | 612 ms | $0.5042 |
 | Opus, plain prompt | 0.728 | 0.661 | 644 ms | $1.0328 |
 | Haiku, plain prompt | 0.676 | 0.627 | 514 ms | $0.0252 |
+| Qwen2.5-1.5B **untrained**, just prompted, Tesla T4 | 0.478 | 0.366 | 88 ms | GPU by the hour |
 | always guess the largest class | 0.395 | 0.142 | - | nothing |
 
 Word counting trains in **4 seconds** on a laptop CPU. The encoder took **19
@@ -166,8 +167,21 @@ for a bigger model rescue you from bad labels?** It does not. It makes it worse.
   deterministic** and would vary slightly on a rerun.
 - This is a **short-answer classification** task. Work with long generated output
   shifts the cost arithmetic, because output tokens dominate the bill.
-- GPU hourly rates used in the crossover are **not yet verified** against the
-  provider pricing pages. See the note in `src/crossover.py`.
+- Arm 3, the small generative model **after** LoRA training, is not yet graded.
+  The row above is that model **before** training. The trained run exists but the
+  grading cell was run before training finished, so the number is outstanding.
+- The fine-tuned encoder is **not reproducible to the decimal**. Two runs at the
+  same seed gave 0.856 and 0.861 macro-F1 on `test_small`, because GPU kernel
+  non-determinism is not controlled here. The gap to word counting survives it;
+  a third decimal would not.
+
+## Licence
+
+The code here is MIT, see `LICENSE`.
+
+**The dataset is not.** It is CC BY-NC 4.0, non-commercial, and is not
+redistributed in this repository. Fetch it from its own source under its own
+terms. Nothing here grants any right to it.
 
 ## Data
 

@@ -27,14 +27,24 @@ RES = ROOT / "results"
 HOURS_PER_MONTH = 730  # 24/7. A latency-sensitive service cannot scale to zero.
 
 # Published on-demand list prices, USD per GPU-hour.
-# VERIFY against the provider page before publishing any figure from here.
+# Renting a GPU is priced by the hour. Four named SKUs were quoted here from
+# memory; only one of them could be verified against a primary source, so the
+# table now sweeps a range of hourly rates instead and the reader substitutes
+# whatever they actually pay. The crossover volume is linear in this number,
+# so the sweep carries strictly more information than four guesses did.
+#
+# Verified anchor: NVIDIA T4, 1 GPU, Compute Engine on-demand, $0.35 per hour,
+# from Google Cloud's own GPU pricing page, read 3 December 2026. Spot rates
+# float and are deliberately not quoted.
 GPU_PRICES = {
-    "T4 (Google Cloud, on-demand)": 0.35,
-    "T4 (Google Cloud, spot)": 0.20,
-    "L4 (Google Cloud, on-demand)": 0.70,
-    "A10G (AWS g5.xlarge, on-demand)": 1.006,
+    "$0.20/hr": 0.20,
+    "$0.35/hr (verified, T4 on-demand)": 0.35,
+    "$0.70/hr": 0.70,
+    "$1.00/hr": 1.00,
 }
-GPU_SOURCE = "https://cloud.google.com/products/compute/gpus-pricing (+ AWS g5 pricing)"
+GPU_SOURCE = ("Swept across hourly rates; crossover volume is linear in the rate. "
+              "Verified anchor: NVIDIA T4, Compute Engine on-demand, $0.35/GPU/hour, "
+              "https://cloud.google.com/products/compute/gpus-pricing, read 2026-12-03.")
 
 
 def load_all() -> dict:

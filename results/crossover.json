@@ -1,12 +1,12 @@
 {
   "hours_per_month": 730,
   "gpu_prices_usd_per_hour": {
-    "T4 (Google Cloud, on-demand)": 0.35,
-    "T4 (Google Cloud, spot)": 0.2,
-    "L4 (Google Cloud, on-demand)": 0.7,
-    "A10G (AWS g5.xlarge, on-demand)": 1.006
+    "$0.20/hr": 0.2,
+    "$0.35/hr (verified, T4 on-demand)": 0.35,
+    "$0.70/hr": 0.7,
+    "$1.00/hr": 1.0
   },
-  "gpu_price_source": "https://cloud.google.com/products/compute/gpus-pricing (+ AWS g5 pricing)",
+  "gpu_price_source": "Swept across hourly rates; crossover volume is linear in the rate. Verified anchor: NVIDIA T4, Compute Engine on-demand, $0.35/GPU/hour, https://cloud.google.com/products/compute/gpus-pricing, read 2026-12-03.",
   "by_label": {
     "queue": {
       "rows": [
@@ -113,40 +113,40 @@
       ],
       "crossovers": {
         "claude-haiku-5-5 (examples)": {
-          "T4 (Google Cloud, on-demand)": 4412780.656303972,
-          "T4 (Google Cloud, spot)": 2521588.946459413,
-          "L4 (Google Cloud, on-demand)": 8825561.312607944,
-          "A10G (AWS g5.xlarge, on-demand)": 12683592.400690846
+          "$0.20/hr": 2521588.946459413,
+          "$0.35/hr (verified, T4 on-demand)": 4412780.656303972,
+          "$0.70/hr": 8825561.312607944,
+          "$1.00/hr": 12607944.732297065
         },
         "claude-opus-5-5 (examples)": {
-          "T4 (Google Cloud, on-demand)": 156767.70155847343,
-          "T4 (Google Cloud, spot)": 89581.54374769912,
-          "L4 (Google Cloud, on-demand)": 313535.40311694687,
-          "A10G (AWS g5.xlarge, on-demand)": 450595.16505092656
+          "$0.20/hr": 89581.54374769912,
+          "$0.35/hr (verified, T4 on-demand)": 156767.70155847343,
+          "$0.70/hr": 313535.40311694687,
+          "$1.00/hr": 447907.71873849555
         },
         "claude-sonnet-5-5 (examples)": {
-          "T4 (Google Cloud, on-demand)": 313612.37265251006,
-          "T4 (Google Cloud, spot)": 179207.07008714863,
-          "L4 (Google Cloud, on-demand)": 627224.7453050201,
-          "A10G (AWS g5.xlarge, on-demand)": 901411.5625383577
+          "$0.20/hr": 179207.07008714863,
+          "$0.35/hr (verified, T4 on-demand)": 313612.37265251006,
+          "$0.70/hr": 627224.7453050201,
+          "$1.00/hr": 896035.3504357432
         },
         "claude-haiku-5-5 (plain)": {
-          "T4 (Google Cloud, on-demand)": 7536873.156342182,
-          "T4 (Google Cloud, spot)": 4306784.660766962,
-          "L4 (Google Cloud, on-demand)": 15073746.312684365,
-          "A10G (AWS g5.xlarge, on-demand)": 21663126.843657818
+          "$0.20/hr": 4306784.660766962,
+          "$0.35/hr (verified, T4 on-demand)": 7536873.156342182,
+          "$0.70/hr": 15073746.312684365,
+          "$1.00/hr": 21533923.30383481
         },
         "claude-opus-5-5 (plain)": {
-          "T4 (Google Cloud, on-demand)": 181540.42916015344,
-          "T4 (Google Cloud, spot)": 103737.38809151627,
-          "L4 (Google Cloud, on-demand)": 363080.85832030687,
-          "A10G (AWS g5.xlarge, on-demand)": 521799.0621003268
+          "$0.20/hr": 103737.38809151627,
+          "$0.35/hr (verified, T4 on-demand)": 181540.42916015344,
+          "$0.70/hr": 363080.85832030687,
+          "$1.00/hr": 518686.9404575813
         },
         "claude-sonnet-5-5 (plain)": {
-          "T4 (Google Cloud, on-demand)": 376565.9543109801,
-          "T4 (Google Cloud, spot)": 215180.54532056008,
-          "L4 (Google Cloud, on-demand)": 753131.9086219602,
-          "A10G (AWS g5.xlarge, on-demand)": 1082358.142962417
+          "$0.20/hr": 215180.54532056008,
+          "$0.35/hr (verified, T4 on-demand)": 376565.9543109801,
+          "$0.70/hr": 753131.9086219602,
+          "$1.00/hr": 1075902.7266028004
         }
       }
     },
@@ -269,40 +269,40 @@
       ],
       "crossovers": {
         "claude-haiku-5-5 (examples)": {
-          "T4 (Google Cloud, on-demand)": 7626865.67164179,
-          "T4 (Google Cloud, spot)": 4358208.955223881,
-          "L4 (Google Cloud, on-demand)": 15253731.34328358,
-          "A10G (AWS g5.xlarge, on-demand)": 21921791.04477612
+          "$0.20/hr": 4358208.955223881,
+          "$0.35/hr (verified, T4 on-demand)": 7626865.67164179,
+          "$0.70/hr": 15253731.34328358,
+          "$1.00/hr": 21791044.776119404
         },
         "claude-opus-5-5 (examples)": {
-          "T4 (Google Cloud, on-demand)": 235440.47180243273,
-          "T4 (Google Cloud, spot)": 134537.41245853298,
-          "L4 (Google Cloud, on-demand)": 470880.94360486546,
-          "A10G (AWS g5.xlarge, on-demand)": 676723.184666421
+          "$0.20/hr": 134537.41245853298,
+          "$0.35/hr (verified, T4 on-demand)": 235440.47180243273,
+          "$0.70/hr": 470880.94360486546,
+          "$1.00/hr": 672687.062292665
         },
         "claude-sonnet-5-5 (examples)": {
-          "T4 (Google Cloud, on-demand)": 482439.5770392749,
-          "T4 (Google Cloud, spot)": 275679.7583081571,
-          "L4 (Google Cloud, on-demand)": 964879.1540785498,
-          "A10G (AWS g5.xlarge, on-demand)": 1386669.1842900303
+          "$0.20/hr": 275679.7583081571,
+          "$0.35/hr (verified, T4 on-demand)": 482439.5770392749,
+          "$0.70/hr": 964879.1540785498,
+          "$1.00/hr": 1378398.7915407855
         },
         "claude-haiku-5-5 (plain)": {
-          "T4 (Google Cloud, on-demand)": 10138888.888888888,
-          "T4 (Google Cloud, spot)": 5793650.793650794,
-          "L4 (Google Cloud, on-demand)": 20277777.777777776,
-          "A10G (AWS g5.xlarge, on-demand)": 29142063.492063493
+          "$0.20/hr": 5793650.793650794,
+          "$0.35/hr (verified, T4 on-demand)": 10138888.888888888,
+          "$0.70/hr": 20277777.777777776,
+          "$1.00/hr": 28968253.96825397
         },
         "claude-opus-5-5 (plain)": {
-          "T4 (Google Cloud, on-demand)": 247385.74748257163,
-          "T4 (Google Cloud, spot)": 141363.28427575523,
-          "L4 (Google Cloud, on-demand)": 494771.49496514327,
-          "A10G (AWS g5.xlarge, on-demand)": 711057.3199070488
+          "$0.20/hr": 141363.28427575523,
+          "$0.35/hr (verified, T4 on-demand)": 247385.74748257163,
+          "$0.70/hr": 494771.49496514327,
+          "$1.00/hr": 706816.4213787762
         },
         "claude-sonnet-5-5 (plain)": {
-          "T4 (Google Cloud, on-demand)": 506743.35581118596,
-          "T4 (Google Cloud, spot)": 289567.6318921063,
-          "L4 (Google Cloud, on-demand)": 1013486.7116223719,
-          "A10G (AWS g5.xlarge, on-demand)": 1456525.1884172948
+          "$0.20/hr": 289567.6318921063,
+          "$0.35/hr (verified, T4 on-demand)": 506743.35581118596,
+          "$0.70/hr": 1013486.7116223719,
+          "$1.00/hr": 1447838.1594605315
         }
       }
     }

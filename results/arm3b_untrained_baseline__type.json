@@ -1,0 +1,27 @@
+{
+  "arm": "small_ai_untrained_baseline",
+  "label_col": "type",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "method": "LoRA adapters attached but NOT trained, so effectively the stock instruct model prompted with the label list",
+  "parameters_millions": 1543.7,
+  "max_len": 384,
+  "gpu": "Tesla T4",
+  "test": {
+    "accuracy": 0.503,
+    "macro_f1": 0.369,
+    "n": 5718,
+    "invalid_outputs": 22,
+    "invalid_rate": 0.0038,
+    "tickets_per_second": 11.4
+  },
+  "test_small": {
+    "accuracy": 0.478,
+    "macro_f1": 0.366,
+    "n": 1000,
+    "invalid_outputs": 1,
+    "invalid_rate": 0.001,
+    "tickets_per_second": 11.3
+  },
+  "provenance": "Read from the saved outputs of the Colab notebook, execution_count 35, which ran BEFORE the LoRA training at execution_count 38. Recorded as a baseline rather than discarded. Scores are rounded to the 3 decimals the notebook printed; the full-precision run was not saved to a file.",
+  "recorded": "2026-12-03"
+}

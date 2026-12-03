@@ -1,0 +1,382 @@
+<title>When Small Wins</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #fbf9f6;
+    --surface: #ffffff;
+    --fg: #22201d;
+    --muted: #6c6660;
+    --faint: #98918a;
+    --rule: #e6e0d8;
+    --accent: #9a4a2f;
+    --accent-soft: #f4e9e3;
+    --win: #2f6b4f;
+    --win-soft: #e6f0ea;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171614;
+      --surface: #201e1b;
+      --fg: #ece8e2;
+      --muted: #a39c94;
+      --faint: #7b746c;
+      --rule: #322e2a;
+      --accent: #e08b66;
+      --accent-soft: #3a2820;
+      --win: #7fc39d;
+      --win-soft: #1e2f27;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171614;
+    --surface: #201e1b;
+    --fg: #ece8e2;
+    --muted: #a39c94;
+    --faint: #7b746c;
+    --rule: #322e2a;
+    --accent: #e08b66;
+    --accent-soft: #3a2820;
+    --win: #7fc39d;
+    --win-soft: #1e2f27;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.62;
+    margin: 0;
+  }
+  .wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 3.5rem 5rem;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 0 0.9rem;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 6vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+    text-wrap: balance;
+  }
+  .standfirst {
+    font-size: 1.14rem;
+    color: var(--muted);
+    margin: 0 0 2.2rem;
+    text-wrap: pretty;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 3.2rem 0 0.8rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule);
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 600;
+    margin: 2rem 0 0.5rem;
+  }
+  p { margin: 0 0 1.05rem; }
+  strong { font-weight: 600; }
+  em { font-style: italic; color: var(--muted); }
+
+  .lede {
+    font-size: 1.05rem;
+  }
+
+  .pull {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    line-height: 1.42;
+    color: var(--fg);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    margin: 1.8rem 0;
+    padding: 1.2rem 1.4rem;
+    text-wrap: pretty;
+  }
+
+  .tablewrap { overflow-x: auto; margin: 1.4rem 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+    min-width: 30rem;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 0.82rem;
+    color: var(--faint);
+    padding-bottom: 0.6rem;
+  }
+  th {
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 600;
+    padding: 0 0.7rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  td {
+    padding: 0.62rem 0.7rem 0.62rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: baseline;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.win td {
+    background: var(--win-soft);
+    font-weight: 600;
+  }
+  tr.win td:first-child { border-left: 3px solid var(--win); padding-left: 0.6rem; }
+  tr.floor td { color: var(--faint); }
+  .score { font-variant-numeric: tabular-nums; }
+
+  ol, ul { margin: 0 0 1.05rem; padding-left: 1.3rem; }
+  li { margin-bottom: 0.5rem; }
+
+  .cards { display: grid; gap: 0.9rem; margin: 1.4rem 0; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+  }
+  .card .term {
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .card .plain { color: var(--muted); font-size: 0.97rem; }
+
+  .todo { list-style: none; padding-left: 0; }
+  .todo li {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+  }
+  .todo .n {
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
+    font-size: 0.82rem;
+    min-width: 1.2rem;
+  }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    color: var(--faint);
+    font-size: 0.86rem;
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11.2pt; line-height: 1.5; }
+    .wrap { padding-block: 0; max-width: none; }
+    h2 { page-break-after: avoid; margin-top: 1.6rem; padding-top: 0.9rem; }
+    table, .pull, .card { page-break-inside: avoid; }
+    tr.win td { background: #eef5f1 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pull { background: #f7efeb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+
+<div class="wrap">
+
+  <p class="eyebrow">Thursday 3 December 2026 &middot; what we built</p>
+  <h1>When Small Wins</h1>
+  <p class="standfirst">The free thing on your laptop beat the expensive thing on the internet. Here is the whole day, in plain words, so you can pick it up cold tomorrow.</p>
+
+  <h2>What you actually built</h2>
+
+  <p class="lede">You took one job a real company has to do: <strong>a support ticket comes in, decide which team it goes to.</strong></p>
+
+  <p>Then you did that job five different ways, from the cheapest possible to the most expensive possible, and you marked all five on <em>exactly the same</em> tickets. Same questions, same answer sheet, no favourites.</p>
+
+  <p>That last part is the whole reason it counts. Everybody online says "my cheap thing is as good as the expensive thing." Almost nobody shows you the marking, and nobody shows you the point where it stops being true.</p>
+
+  <h2>What came back</h2>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Out of 1,000 tickets nobody had seen before. Higher score is better.</caption>
+      <thead>
+        <tr>
+          <th>How you did the job</th>
+          <th class="num">Score</th>
+          <th class="num">Cost per 1,000</th>
+          <th class="num">Speed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="win">
+          <td>Counting words, on your own laptop</td>
+          <td class="num score">0.880</td>
+          <td class="num">free</td>
+          <td class="num">2 ms</td>
+        </tr>
+        <tr>
+          <td>A model you trained yourself on a rented GPU</td>
+          <td class="num score">0.856</td>
+          <td class="num">rented by the hour</td>
+          <td class="num">17 ms</td>
+        </tr>
+        <tr>
+          <td>The best big model, asked well</td>
+          <td class="num score">0.769</td>
+          <td class="num">$0.53</td>
+          <td class="num">715 ms</td>
+        </tr>
+        <tr>
+          <td>The <strong>most expensive</strong> model, asked well</td>
+          <td class="num score">0.726</td>
+          <td class="num">$1.09</td>
+          <td class="num">800 ms</td>
+        </tr>
+        <tr>
+          <td>A small model straight out of the box, untrained</td>
+          <td class="num score">0.366</td>
+          <td class="num">rented by the hour</td>
+          <td class="num">88 ms</td>
+        </tr>
+        <tr class="floor">
+          <td>Guessing the biggest team every single time</td>
+          <td class="num score">0.142</td>
+          <td class="num">free</td>
+          <td class="num">&mdash;</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Read the top line and the bottom-but-one together, because that pair is the entire argument.</p>
+
+  <p>Word counting is the dumbest method in the building. It has no idea what a word means. It trains in <strong>four seconds</strong> on a six-year-old laptop and it costs nothing to run, ever. It came first.</p>
+
+  <p>The most expensive model on the market, costing a dollar for every thousand tickets and taking three hundred times longer per ticket, came fourth.</p>
+
+  <h2>So what does it mean</h2>
+
+  <p>Careful here, because the obvious reading is wrong and you want the right one in an interview.</p>
+
+  <p>It is <strong>not</strong> "small beats big." Look at the untrained small model. Same size, same family, last place by a mile. Size was never what won.</p>
+
+  <p><strong>What won was whose tickets it had read.</strong></p>
+
+  <p>Word counting read <strong>twenty thousand</strong> of that company's own filed tickets. It saw how they really file things, including the parts that make no sense, and it copied them. The expensive model read twenty examples and otherwise brought good general judgement about where a ticket ought to go.</p>
+
+  <p>And here is the sting: when a company's filing system is a mess, <em>good judgement gets marked wrong.</em> The expensive model is being penalised for being sensible.</p>
+
+  <div class="pull">
+    For one specific company that wants to keep its data in-house, a cheap method trained on that company's own history beats an expensive model that wasn't. Not because it is smarter. Because it has seen their tickets and the expensive one hasn't.
+  </div>
+
+  <h2>The part about keeping data inside</h2>
+
+  <p>This is the bit you added last night, and it makes the whole thing stronger.</p>
+
+  <p>Every method that beat the big models runs <strong>inside the building</strong>. Word counting is a laptop. The trained model is one machine you own. Neither one ever sends a customer's ticket to anybody else.</p>
+
+  <p>Normally that is a trade. You accept a slightly worse result in exchange for keeping your data home. <strong>Here it cost nothing.</strong> The private option was also the best option.</p>
+
+  <h2>The thing about the expensive model that nobody mentions</h2>
+
+  <p>Every model was told: <em>reply with exactly one team name, nothing else.</em></p>
+
+  <p>The cheap and mid models did that essentially every time. The most expensive one ignored it <strong>345 times out of 1,000</strong> on one run. A third of its answers were unusable. It wrote little paragraphs instead of a word.</p>
+
+  <p>The reason is boring and structural: on that model you cannot turn its thinking-out-loud off, only turn it down. So it reasons aloud where you asked for one word.</p>
+
+  <p>Which means the expensive option carries a <em>reliability</em> problem on top of a cost problem, and neither one appears on the price list. That is a genuinely useful thing to tell an engineering team.</p>
+
+  <h2>Where I was wrong</h2>
+
+  <p>Before any of this ran, I wrote down a prediction: on the messy labels, everything would collapse to the same bad score, because nobody can learn a filing system that is nonsense.</p>
+
+  <p>I was wrong. Word counting still won, and won by double.</p>
+
+  <p>The reason it won is better than my prediction was. <strong>Mess is learnable.</strong> A habit that makes no sense is still a habit, and if you show a method twenty thousand examples of it, it will copy the habit happily. It does not need the habit to be reasonable. It just needs to have seen it.</p>
+
+  <p>That stays in the writeup, with my name on the wrong prediction. It is more convincing than a study where everything went to plan.</p>
+
+  <h2>Words you will need</h2>
+
+  <div class="cards">
+    <div class="card">
+      <span class="term">Macro-F1</span>
+      <span class="plain">The fair score. Plain accuracy lets you cheat by always guessing the biggest team. This one marks every team equally, so a method that ignores the small teams gets punished. Whenever you see "score" above, it is this.</span>
+    </div>
+    <div class="card">
+      <span class="term">Fine-tuning</span>
+      <span class="plain">Taking a model somebody else already built and continuing its training on your own examples, so it picks up your habits.</span>
+    </div>
+    <div class="card">
+      <span class="term">LoRA</span>
+      <span class="plain">A cheap way to fine-tune. Instead of repainting the whole house, you hang one picture on the wall. It is why a 1.5 billion number model fits on a free GPU.</span>
+    </div>
+    <div class="card">
+      <span class="term">Few-shot</span>
+      <span class="plain">Showing the model a handful of worked examples inside the question itself, rather than training it. "Asked well" in the table means this.</span>
+    </div>
+    <div class="card">
+      <span class="term">Crossover</span>
+      <span class="plain">Renting a machine costs the same whether one ticket arrives or a million. Paying per ticket costs nothing when nobody writes in. There is exactly one volume where those two meet, and that is the number almost nobody publishes. Yours is in the repo.</span>
+    </div>
+    <div class="card">
+      <span class="term">Test set</span>
+      <span class="plain">Tickets locked in a drawer at the start and never looked at until the very end. Choosing your settings by peeking at them is cheating, and most blog posts do it.</span>
+    </div>
+  </div>
+
+  <h2>What is still open</h2>
+
+  <ol class="todo">
+    <li><span class="n">1</span><span><strong>The last model never got marked.</strong> It trained for 76 minutes, then the marking step ran before the training finished, so what you measured was the untrained version. The fix is one cell and twenty minutes, on a fresh Colab day.</span></li>
+    <li><span class="n">2</span><span><strong>The second pass, on the messy labels.</strong> Same notebook, change one word at the top from <em>type</em> to <em>queue</em>, run it again. Use the copy on your machine, not the one in Colab, because I fixed a bug in yours.</span></li>
+    <li><span class="n">3</span><span><strong>Publishing.</strong> The licence is in and the prices are sourced, so it is ready. It has never been pushed anywhere. That is still entirely your call.</span></li>
+  </ol>
+
+  <h2>If someone asks you about it in an interview</h2>
+
+  <p>Lead with the question, not the result. <em>"Everyone publishes that their small model matched the big one. I wanted to know where that stops being true, so I measured it."</em></p>
+
+  <p>Then the surprise: <em>"It never started being true the way people mean it. On one company's own tickets, free word counting on a laptop beat every hosted model I tried."</em></p>
+
+  <p>Then the reason, which is the part that shows judgement: <em>"Not because small is better. The same small model untrained came last. What mattered was having read twenty thousand of that company's own tickets, including the ones filed illogically. The big model brings general sense, and a messy filing system punishes general sense."</em></p>
+
+  <p>And if they push on cost, you have the arithmetic, measured off real bills rather than estimated. Eight dollars bought all of it.</p>
+
+  <footer>
+    Everything lives in <strong>/Users/jxn/when-small-wins</strong>, committed locally, pushed nowhere. Twelve paid runs, about $8. Written up the night of 3 December 2026.
+  </footer>
+
+</div>

@@ -1,7 +1,8 @@
 """Arms 4 and 5: a hosted frontier model, asked plainly and asked properly.
 
-The key is read from the environment or from ~/jxn-studio-agent/.env by this
-script at runtime. It is never printed, logged, or written to any result file.
+The key is read from the ANTHROPIC_API_KEY environment variable, or from a
+.env file beside this repository (which is gitignored). It is never printed,
+logged, or written to any result file.
 
 Two prompt styles:
   plain    - the task, the list of valid answers, the ticket. Nothing else.
@@ -54,12 +55,18 @@ def get_key() -> str:
     k = os.environ.get("ANTHROPIC_API_KEY")
     if k:
         return k.strip()
-    env = pathlib.Path.home() / "jxn-studio-agent" / ".env"
+    # Fall back to a .env file: ANTHROPIC_ENV_FILE if set, else one beside the
+    # repository root. Deliberately not a hardcoded personal path.
+    override = os.environ.get("ANTHROPIC_ENV_FILE")
+    env = pathlib.Path(override) if override else pathlib.Path(__file__).resolve().parent.parent / ".env"
     if env.exists():
         m = re.search(r"^\s*ANTHROPIC_API_KEY\s*=\s*(.+?)\s*$", env.read_text(), re.M)
         if m:
             return m.group(1).strip().strip('"').strip("'")
-    raise SystemExit("No ANTHROPIC_API_KEY in the environment or in ~/jxn-studio-agent/.env")
+    raise SystemExit(
+        "No ANTHROPIC_API_KEY found. Set the environment variable, or put it in a "
+        ".env file at the repository root, or point ANTHROPIC_ENV_FILE at one."
+    )
 
 
 def build_system(labels: list[str], examples: list[tuple[str, str]] | None) -> list[dict]:

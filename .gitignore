@@ -11,3 +11,6 @@ data/splits/*.csv
 lora_adapter/
 *.zip
 .DS_Store
+
+# Never commit the API key.
+.env

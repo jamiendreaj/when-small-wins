@@ -34,8 +34,10 @@ median of serial, one-ticket-at-a-time calls, which is what a live product pays.
 | always guess the largest class | 0.395 | 0.142 | - | nothing |
 
 Word counting trains in **4 seconds** on a laptop CPU. The encoder took **19
-minutes** on a rented T4 to land 2.4 macro-F1 points lower. The most expensive
-hosted model costs **$1.09 per thousand** to score 15 points lower than free.
+minutes** on a rented T4 to land **1.9 to 2.4 macro-F1 points lower** — the range
+is two runs at the same seed, 0.861 and 0.856, and the table reports the lower
+one. The most expensive hosted model costs **$1.09 per thousand** to score 15
+points lower than free.
 
 ### The dirty label (`queue`, 10 classes)
 
@@ -106,9 +108,13 @@ exactly one volume:
 monthly_tickets* = (gpu_hourly * 730) / (api_cost_per_1000 / 1000)
 ```
 
-Full table in `results/crossover.json`. The short version for this task: against
-the cheapest hosted model, self-hosting needs roughly **10 million tickets a
-month** before it pays. Against the most expensive, about **235,000**.
+Crossover volume is linear in the GPU hourly rate, so the rate has to be stated
+with the number. At the one rate verified against a primary source, **$0.35 per
+hour** (NVIDIA T4, on-demand, Compute Engine, read 3 December 2026): against the
+cheapest hosted model self-hosting needs roughly **10.1 million tickets a month**
+before it pays, and against the most expensive about **235,000**. At $1.00 per
+hour those become 29.0 million and 673,000. Full sweep in
+`results/crossover.json`.
 
 One T4 running the fine-tuned encoder serves 425 tickets a second, about 1.1
 billion a month, so throughput is never what decides this. The practical saving
@@ -135,14 +141,15 @@ four-second laptop model does better."*
 
 Run before any money was spent. The dataset carries two labels on the same text.
 
-- `type` (4 classes) is learnable: word counting alone reaches 0.880 macro-F1.
-- `queue` (10 classes) is not: the same method reaches 0.544, because the labels
-  disagree with the text. A ticket reading *"the investment optimization tool
+- `type` (4 classes) is learnable: word counting alone reaches 0.880 macro-F1 on
+  `test_small`, 0.871 on the full 5,718-row test set.
+- `queue` (10 classes) is not: the same method reaches 0.544 and 0.541, because
+  the labels disagree with the text. A ticket reading *"the investment optimization tool
   encountered a crash during data analysis"* is filed under **Human Resources**.
 
 Every class leaks into Technical Support (Human Resources sends 40.9% of its
 tickets there). Merging the three technical queues does not help: macro-F1 falls
-from 0.541 to 0.505. The text is fine. The taxonomy is not.
+from 0.541 to 0.505 on the full test set. The text is fine. The taxonomy is not.
 
 That is worth saying precisely, because *"the labels are wrong"* describes a
 column, and the real object is a decision: somebody had the authority to define

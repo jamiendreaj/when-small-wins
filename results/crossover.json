@@ -165,6 +165,20 @@
           "cost_kind": "free (CPU you already own)"
         },
         {
+          "method": "small text sorter (fine-tuned) run 2",
+          "label": "type",
+          "model": "FacebookAI/xlm-roberta-base",
+          "accuracy": 0.847,
+          "macro_f1": 0.8607935012386894,
+          "accuracy_full_test": 0.8483735571878279,
+          "macro_f1_full_test": 0.8557940340890771,
+          "latency_ms": 16.91,
+          "tickets_per_second": 368.4,
+          "train_seconds": 1183.5,
+          "gpu": "Tesla T4",
+          "invalid_rate": null
+        },
+        {
           "method": "small text sorter (fine-tuned)",
           "label": "type",
           "model": "FacebookAI/xlm-roberta-base",

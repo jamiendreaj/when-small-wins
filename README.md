@@ -1,5 +1,7 @@
 # when-small-wins
 
+[![tests](https://github.com/jamiendreaj/when-small-wins/actions/workflows/tests.yml/badge.svg)](https://github.com/jamiendreaj/when-small-wins/actions/workflows/tests.yml)
+
 Everyone publishes *"my small fine-tuned model matched the big expensive one,
 for a fraction of the cost."* Nobody publishes where that stops being true.
 
@@ -221,6 +223,35 @@ reorganises, so it needs an owner, not a fix.
 
 Running the study on both labels turns it into a sharper question: **does paying
 for a bigger model rescue you from bad labels?** It does not. It makes it worse.
+
+## Tests
+
+```
+pip install pytest && python -m pytest tests/ -q
+```
+
+The suite needs no dataset, no GPU and no API key, so CI can actually run it. A
+test that needs a key is a test that gets skipped, and a check nobody runs is a
+comment. The handful that do need the CC BY-NC data skip themselves.
+
+What it guards, in order of how much it would hurt to get wrong:
+
+- **Every number in the tables above is checked against the result files.** The
+  macro-F1s, the accuracies, the measured costs, and the invalid-output counts.
+  This was first run by hand before publishing and caught three real defects;
+  doing it by hand on every edit is not a plan.
+- **Costs are recomputed** from the stored token counts times the stored prices,
+  so "measured, not estimated" stays true rather than becoming a slogan.
+- **The crossover formula**, including that the volume is linear in the GPU rate,
+  which is the reason a figure quoted without its hourly rate is meaningless.
+- **No ticket is in two splits**, and `test_small` really is drawn from `test`.
+  A leak there would invalidate every score on this page.
+- **The repository ships no CC BY-NC data and no trained model**, and no API key
+  or local path is committed.
+
+The suite was checked by mutation: changing one macro-F1 in this README by a
+single decimal, lowering an invalid-output count, and fudging one measured cost
+each failed exactly one test, and the right one.
 
 ## Honest limitations
 

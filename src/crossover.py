@@ -79,8 +79,12 @@ def load_all() -> dict:
                       ("arm3_small_ai_you_trained__*.json", "small AI (fine-tuned, LoRA)")]:
         for f in sorted(RES.glob(pat)):
             d = json.loads(f.read_text())
+            # The encoder was run twice at the same seed and both runs are kept,
+            # because the README's reproducibility limitation cites both. Label
+            # them apart so the table does not show two identical-looking rows.
+            suffix = f" run {d['run']}" if d.get("run") else ""
             out["self_hosted"].append({
-                "method": name, "label": d["label_col"], "model": d["model"],
+                "method": name + suffix, "label": d["label_col"], "model": d["model"],
                 "accuracy": d["test_small"]["accuracy"],
                 "macro_f1": d["test_small"]["macro_f1"],
                 "accuracy_full_test": d["test"]["accuracy"],

@@ -155,7 +155,14 @@ not free.
 
 ## Honest status
 
-The service and the load test have been **run and measured locally**. The
-Terraform has **not been applied yet**, so it is unverified against the real
-API: expect to fix something on the first `terraform plan`. When it is applied,
-the measured numbers and whatever had to be corrected both get written up here.
+The service and the load test have been **run and measured locally**, numbers
+above.
+
+The Terraform **validates** against the real Google provider schema
+(`terraform validate`, provider v6, Terraform 1.17.3), so the resource names and
+arguments are right. It has **not been applied**, so nothing here is proof that
+a deploy succeeds: quotas, API enablement and IAM all fail at apply time rather
+than validate time. Expect to fix something on the first run.
+
+When it has been applied, the measured numbers and whatever had to be corrected
+both get written up here, including the bits that did not work.

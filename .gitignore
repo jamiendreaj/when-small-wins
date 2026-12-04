@@ -17,3 +17,12 @@ lora_adapter/
 
 # The saved prototype model is derived from CC BY-NC data; rebuild it locally.
 model/
+
+# Terraform working files. State can contain project ids and resource detail,
+# and the provider plugins are hundreds of megabytes.
+deploy/terraform/.terraform/
+deploy/terraform/.terraform.lock.hcl
+deploy/terraform/*.tfstate
+deploy/terraform/*.tfstate.*
+deploy/terraform/terraform.tfvars
+deploy/terraform/*.tfplan

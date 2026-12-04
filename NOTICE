@@ -1,0 +1,21 @@
+Third-party data notice
+=======================
+
+The MIT licence in LICENSE covers the code in this repository only.
+
+The dataset this study analyses is NOT included here and is NOT covered by that
+licence. It is:
+
+    Tobi-Bueck/customer-support-tickets
+    https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets
+    DOI 10.57967/hf/6184
+    Licensed CC BY-NC 4.0 (attribution, non-commercial)
+
+It must be obtained from its own source, under its own terms. Nothing in this
+repository grants any right to it.
+
+This also applies to anything derived from it. The saved model produced by
+src/train_classifier.py is trained on that data and is deliberately not
+committed here, because shipping a non-commercial derivative inside an
+MIT-licensed repository would misstate its terms. It rebuilds locally in about
+four seconds.

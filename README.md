@@ -250,7 +250,9 @@ The code here is MIT, see `LICENSE`.
 
 **The dataset is not.** It is CC BY-NC 4.0, non-commercial, and is not
 redistributed in this repository. Fetch it from its own source under its own
-terms. Nothing here grants any right to it.
+terms. Nothing here grants any right to it. Full wording in `NOTICE`, which
+also covers the saved model, since a model trained on that data inherits its
+licence and is therefore not committed either.
 
 ## Data
 

@@ -8,11 +8,20 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.12"]
+        include:
+          # 3.9 is the interpreter the published numbers were produced on, so it
+          # is worth keeping green. It was dropped from the newest Ubuntu image,
+          # hence the pinned runner rather than ubuntu-latest.
+          - os: ubuntu-22.04
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.12"
+
+    name: python ${{ matrix.python-version }}
 
     steps:
       - uses: actions/checkout@v4

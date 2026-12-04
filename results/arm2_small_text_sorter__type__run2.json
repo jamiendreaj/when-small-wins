@@ -1,0 +1,79 @@
+{
+  "arm": "small_text_sorter",
+  "label_col": "type",
+  "model": "FacebookAI/xlm-roberta-base",
+  "parameters_millions": 278.0,
+  "epochs": 3,
+  "max_len": 256,
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "train_seconds": 1183.5,
+  "predict_ms_per_ticket_one_at_a_time": 16.91,
+  "test": {
+    "accuracy": 0.8483735571878279,
+    "macro_f1": 0.8557940340890771,
+    "weighted_f1": 0.8473988530689575,
+    "n": 5718,
+    "batch_seconds": 15.52,
+    "tickets_per_second": 368.4
+  },
+  "test_small": {
+    "accuracy": 0.847,
+    "macro_f1": 0.8607935012386894,
+    "weighted_f1": 0.8458688541423993,
+    "n": 1000,
+    "batch_seconds": 2.85,
+    "tickets_per_second": 351.0
+  },
+  "per_class_test": {
+    "Change": {
+      "precision": 0.9797639123102867,
+      "recall": 0.9683333333333334,
+      "f1-score": 0.9740150880134115,
+      "support": 600.0
+    },
+    "Incident": {
+      "precision": 0.8153973509933775,
+      "recall": 0.8347457627118644,
+      "f1-score": 0.8249581239530989,
+      "support": 2360.0
+    },
+    "Problem": {
+      "precision": 0.6504941599281222,
+      "recall": 0.6188034188034188,
+      "f1-score": 0.6342531756460797,
+      "support": 1170.0
+    },
+    "Request": {
+      "precision": 0.9874686716791979,
+      "recall": 0.9924433249370277,
+      "f1-score": 0.9899497487437185,
+      "support": 1588.0
+    },
+    "accuracy": 0.8483735571878279,
+    "macro avg": {
+      "precision": 0.8582810237277461,
+      "recall": 0.8535814599464111,
+      "f1-score": 0.8557940340890771,
+      "support": 5718.0
+    },
+    "weighted avg": {
+      "precision": 0.8466901912334754,
+      "recall": 0.8483735571878279,
+      "f1-score": 0.8473988530689575,
+      "support": 5718.0
+    }
+  },
+  "by_language": {
+    "de": {
+      "accuracy": 0.8345709570957096,
+      "macro_f1": 0.8440787638532243
+    },
+    "en": {
+      "accuracy": 0.8585306618093503,
+      "macro_f1": 0.8645025600082524
+    }
+  },
+  "provenance": "Second independent run of the same cell at the same seed (42), same epochs and same split, on a fresh Colab T4. Kept as the evidence for the reproducibility limitation in the README: GPU kernel non-determinism is not controlled here, so the encoder is not reproducible to the third decimal. Run 1 is in arm2_small_text_sorter__type.json and is the run the headline table reports, being the lower of the two.",
+  "run": 2
+}

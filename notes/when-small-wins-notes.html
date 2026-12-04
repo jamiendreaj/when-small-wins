@@ -357,12 +357,22 @@
     </div>
   </div>
 
+  <h2>It is live, and you can run it</h2>
+
+  <p>Public since 4 December at <strong>github.com/jamiendreaj/when-small-wins</strong>, MIT licensed. The tickets and the trained model are not in it, because both are non-commercial data and this is a permissive repository.</p>
+
+  <p>There is a working prototype now. <strong>Four seconds to train, one to two milliseconds to answer</strong>, no GPU and no API key:</p>
+
+  <p style="font-family:ui-monospace,Menlo,monospace;font-size:0.92em;background:#f4f1ea;padding:14px 16px;border-radius:8px">python src/train_classifier.py --label type<br>python src/predict.py "my laptop will not boot"</p>
+
+  <p>The trainer does something worth mentioning out loud in an interview: it saves the model, loads the saved file back, grades it, and <em>refuses to finish</em> if the score drifts from the one published in the README. So nobody has to take your word that the file is the thing you measured.</p>
+
   <h2>What is still open</h2>
 
   <ol class="todo">
     <li><span class="n">1</span><span><strong>The last model never got marked.</strong> It trained for 76 minutes, then the marking step ran before the training finished, so what you measured was the untrained version. The fix is one cell and twenty minutes, on a fresh Colab day.</span></li>
     <li><span class="n">2</span><span><strong>The second pass, on the messy labels.</strong> Same notebook, change one word at the top from <em>type</em> to <em>queue</em>, run it again. Use the copy on your machine, not the one in Colab, because I fixed a bug in yours.</span></li>
-    <li><span class="n">3</span><span><strong>Publishing.</strong> The licence is in and the prices are sourced, so it is ready. It has never been pushed anywhere. That is still entirely your call.</span></li>
+    <li><span class="n">3</span><span><strong>No tests, no CI.</strong> Your other eight repositories have both. This one has neither, which is why it is described as a study rather than counted among them. Worth adding before anyone senior reads the code.</span></li>
   </ol>
 
   <h2>If someone asks you about it in an interview</h2>

@@ -1,0 +1,12 @@
+# Pinned, like the study's own requirements. The scikit-learn version must match
+# the one the model was trained with, or joblib will either refuse to load it or
+# load it with a warning and subtly different behaviour.
+scikit-learn==1.6.1
+scipy==1.13.1
+numpy==2.0.2
+joblib==1.5.3
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+prometheus-client==0.21.1

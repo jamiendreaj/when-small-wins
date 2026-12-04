@@ -1,0 +1,14 @@
+# The exact versions these results were produced with, on macOS, Python 3.9.6.
+# Pinned rather than floated: the whole point of the repository is that the
+# numbers can be checked, and a silent scikit-learn change would move them.
+scikit-learn==1.6.1
+pandas==2.3.3
+numpy==2.0.2
+scipy==1.13.1
+joblib==1.5.3
+
+# Only needed for the paid arms (src/arm45_api.py). Costs real money to run.
+anthropic==0.125.0
+
+# Arms 2 and 3 run in Colab, which brings its own torch/transformers stack.
+# Versions for those are printed by the first cell of the notebook.

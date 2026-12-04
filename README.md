@@ -121,6 +121,68 @@ billion a month, so throughput is never what decides this. The practical saving
 is not *"train your own."* It is *"stop paying frontier prices for a job that a
 four-second laptop model does better."*
 
+## Run the winning model yourself
+
+The study above measures methods and throws every model away. This saves the one
+that won, so the claim is checkable rather than just reported.
+
+```
+pip install -r requirements.txt
+python src/download_data.py
+python src/split.py
+python src/train_classifier.py --label type    # about 4 seconds on a laptop CPU
+python src/predict.py "my laptop will not boot after the latest update"
+```
+
+```
+ticket   my laptop will not boot after the latest update
+label    Incident
+took     1.39 ms on CPU
+
+margins (not probabilities):
+  Incident                 +0.078  ###############
+  Change                   -0.459  ##########
+  Problem                  -0.464  ##########
+```
+
+`train_classifier.py` trains the exact configuration arm 1 chose on validation,
+saves it, then **reloads the saved file and grades it**, and refuses to finish if
+the artifact drifts more than 0.005 from the figure published above. It currently
+reproduces 0.8800 against a published 0.880 on `type`, and 0.5439 against 0.544
+on `queue`. The file on disk is the thing that was measured.
+
+Those margins are decision-function distances from a linear SVM, not calibrated
+probabilities. The classifier has no honest notion of confidence and inventing
+one would misrepresent it. A wide gap between first and second means the model
+is unambiguous, nothing more.
+
+`predict.py` also takes `--label queue`, a file of tickets with `--file`, piped
+stdin, and `--quiet` for one bare label per line. No GPU, no API key, no network.
+
+### The prototype demonstrates the label problem on its own
+
+Classify three ordinary tickets against the `queue` label and the taxonomy
+failure shows up without any commentary:
+
+```
+Customer Service         the vpn drops every ten minutes
+Technical Support        please add a second seat to our plan
+Returns and Exchanges    I want to return the keyboard I bought last week
+```
+
+A VPN outage routed to Customer Service, and a request for another seat routed to
+Technical Support. The model is not confused. It is faithfully reproducing a
+filing system in which those are the answers, which is the whole argument: a
+method trained on your history inherits your history, including the parts of it
+that are wrong.
+
+### The saved model is not committed
+
+It is 3.1 MB and would make the repository runnable in one command, but it is
+derived from CC BY-NC 4.0 data, and shipping it inside an MIT-licensed repository
+would put a non-commercial artifact under a permissive banner. Rebuilding it
+takes four seconds, so the trade is not close.
+
 ## How the study was kept honest
 
 - **One split, made once, written to disk, loaded by every arm.** Seed 42,
@@ -211,6 +273,8 @@ python src/arm1_wordcount.py --label type      # arm 1, clean label
 python src/arm1_wordcount.py --label queue     # arm 1, dirty label
 bash   src/run_all_api.sh                      # arms 4 and 5, costs real money
 python src/crossover.py                        # the comparison and the crossover
+python src/train_classifier.py --label type    # save the winning model
+python src/predict.py "ticket text here"       # classify one ticket
 ```
 
 Arms 2 and 3 are in `notebooks/train_small_models.ipynb`, on a free Colab T4. Set
